@@ -1,11 +1,11 @@
 # shellcheck shell=bash
 
 pkgname="mesa-full"
-pkgver="26.2.8"
-pkgrel="2"
+pkgver="26.1.6"
+pkgrel="1"
 pkgdesc="Mesa built from Debian's source package for amd64 or i386"
 arch=("amd64" "i386")
+compatible=("debian:trixie")
 
-# APT fetches the exact .dsc and source archives from the signed Debian index.
-debian_source="mesa=${pkgver}-${pkgrel}"
-debian_source_suite="sid"
+debian_source="mesa_${pkgver}-1~bpo13+1.dsc"
+debian_backports=true
