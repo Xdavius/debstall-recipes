@@ -1,31 +1,26 @@
-## INSTALL
+# Dépôt de recettes Pacstall
 
-Install Pacstall :
+Recettes personnelles pour Debian. Certaines nécessitent des bibliothèques
+multiarch ou des en-têtes de noyau. Vérifiez la compatibilité avec votre système
+avant de les installer. Pour libstrangle et les recettes 32 bits, l’architecture
+i386 doit déjà être activée sur un hôte amd64.
 
-      sudo apt install curl && sudo bash -c "$(curl -fsSL https://pacstall.dev/q/install)"
+## Ajouter le dépôt
 
-Install repository :
+Une fois la branche de migration publiée, passez l’URL complète de la racine
+brute de cette branche à `pacstall -A`. GitHub fournit cette URL sous la forme
+`https://raw.githubusercontent.com/PROPRIETAIRE/DEPOT/BRANCHE`.
 
-      pacstall -A https://raw.githubusercontent.com/Xdavius/vortex-linux/main/pacscript
+## Entretenir les recettes
 
-Dev repository (USED FOR TESTING AND DEV - BECAREFULL) :
+Chaque recette vit dans `packages/<nom>/<nom>.pacscript` avec ses fichiers
+auxiliaires et son `.SRCINFO`. Depuis la racine du dépôt, après une modification :
 
-      pacstall -A https://raw.githubusercontent.com/Xdavius/vortex-linux/dev/pacscript
+```sh
+./scripts/srcinfo.sh write packages/<nom>/<nom>.pacscript
+./scripts/srcinfo.sh build all
+```
 
-Wiki for package maintainers/creator : https://github.com/pacstall/pacstall/wiki/Pacscript-101
-
-
-Change Branch :
-
-Edit the file and change "main" to "dev"
-
-      sudo nano /usr/share/pacstall/repo/pacstallrepo
-
-
-## THANKS
-
-PACSTALL WEBSITE : https://pacstall.dev
-
-PACSTALL GITHUB  : https://github.com/pacstall
-
-ARCHLINUX GITLAB : https://gitlab.archlinux.org/archlinux
+Ajoutez à la révision les changements de `.SRCINFO`, `packagelist` et `srclist`.
+Les anciens fichiers conservés dans `archive/` sont hors de l’index Pacstall.
+Voir le [modèle de dépôt Pacstall](https://github.com/pacstall/pacstall-programs).

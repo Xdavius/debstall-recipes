@@ -1,0 +1,41 @@
+pkgbase = rust-bin
+	pkgver = 1.93.1
+	pkgrel = 1
+	pkgdesc = Rust toolchain split into Debian-like binary packages
+	url = https://www.rust-lang.org/
+	arch = x86_64
+	arch = aarch64
+	maintainer = xdavius <xdavius@github.com>
+	maintainer = aKqir24 <aKqir24@github.com>
+	repology = project: rust
+	source_x86_64 = https://static.rust-lang.org/dist/rust-1.93.1-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 518872275a3648f735471d7add854d39171c5a6b17f423c4d7f931f52120c2af
+	source_aarch64 = https://static.rust-lang.org/dist/rust-1.93.1-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 701d55b62286bed013ceb2393ff7687d0953205605afaa15c62e2cd18024c32c
+
+pkgname = rustc
+	pkgdesc = Rust systems programming language compiler
+	depends = libstd-rust-dev
+
+pkgname = cargo
+	pkgdesc = Rust package manager
+	depends = rustc
+	depends = libstd-rust-dev
+
+pkgname = rustfmt
+	pkgdesc = Rust formatting tool
+	depends = rustc
+	depends = cargo
+	depends = libstd-rust-dev
+
+pkgname = rust-clippy
+	pkgdesc = Rust lints
+	depends = rustc
+	depends = cargo
+	depends = libstd-rust-dev
+
+pkgname = rust-src
+	pkgdesc = Rust standard library source
+
+pkgname = libstd-rust-dev
+	pkgdesc = Rust standard library for host target

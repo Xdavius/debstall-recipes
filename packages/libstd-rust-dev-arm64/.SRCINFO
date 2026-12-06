@@ -1,0 +1,14 @@
+pkgbase = libstd-rust-dev-arm64
+	gives = libstd-rust-dev
+	pkgver = 1.93.1
+	pkgrel = 1
+	pkgdesc = Rust standard library for aarch64-unknown-linux-gnu
+	url = https://www.rust-lang.org/
+	arch = arm64
+	arch = amd64
+	maintainer = xdavius <xdavius@github.com>
+	custom_fields = Multi-Arch: same
+	source = https://static.rust-lang.org/dist/rust-std-1.93.1-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums = SKIP
+
+pkgname = libstd-rust-dev-arm64

@@ -1,0 +1,22 @@
+pkgbase = noise-suppression-for-voice-git
+	gives = noise-suppression-for-voice
+	pkgver = 1.03.r2.gc1cf430
+	pkgrel = 1
+	pkgdesc = A real-time noise suppression plugin for voice
+	url = https://github.com/werman/noise-suppression-for-voice
+	arch = amd64
+	depends = libfreetype6
+	makedepends = cmake
+	makedepends = git
+	makedepends = libfreetype-dev
+	makedepends = libx11-dev
+	makedepends = libxrandr-dev
+	makedepends = libxinerama-dev
+	makedepends = libxcursor-dev
+	breaks = noise-suppression-for-voice
+	license = GPL-3.0-or-later
+	maintainer = xdavius <xdavius@github.com>
+	source = https://github.com/werman/noise-suppression-for-voice.git
+	sha256sums = SKIP
+
+pkgname = noise-suppression-for-voice-git

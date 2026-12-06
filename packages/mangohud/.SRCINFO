@@ -1,0 +1,25 @@
+pkgbase = mangohud
+	pkgver = 0.8.2
+	pkgdesc = A Vulkan and OpenGL overlay for monitoring FPS, temperatures, CPU/GPU load and more
+	url = https://github.com/flightlessmango/MangoHud
+	arch = amd64
+	makedepends = meson
+	makedepends = ninja-build
+	makedepends = python3-mako
+	makedepends = pkg-config
+	makedepends = glslang-tools
+	makedepends = libdbus-1-dev:amd64
+	makedepends = libdrm-dev:amd64
+	makedepends = libvulkan-dev:amd64
+	makedepends = libwayland-dev:amd64
+	makedepends = libx11-dev:amd64
+	makedepends = libxkbcommon-dev:amd64
+	makedepends = libxnvctrl-dev:amd64
+	incompatible = debian:bullseye
+	maintainer = xdavius <xdavius@github.com>
+	repology = project: mangohud
+	custom_fields = Multi-Arch: same
+	source = @mangohud~0.8.2::https://github.com/flightlessmango/MangoHud/archive/refs/tags/v0.8.2.tar.gz
+	sha256sums = e23ae164c8936e78b7ccfce497f329968df4a7fb80ee9126d21e0855b9fecca8
+
+pkgname = mangohud

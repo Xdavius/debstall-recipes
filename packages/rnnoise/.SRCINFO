@@ -1,0 +1,16 @@
+pkgbase = rnnoise
+	gives = rnnoise
+	pkgver = 0.2
+	pkgrel = 1
+	pkgdesc = Recurrent neural network for audio noise suppression
+	url = https://github.com/xiph/rnnoise
+	arch = amd64
+	makedepends = autoconf
+	makedepends = automake
+	makedepends = libtool
+	makedepends = pkg-config
+	license = BSD-3-Clause
+	source = https://github.com/xiph/rnnoise/archive/refs/tags/v0.2.tar.gz
+	sha256sums = SKIP
+
+pkgname = rnnoise
