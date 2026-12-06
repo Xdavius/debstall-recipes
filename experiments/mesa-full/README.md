@@ -1,32 +1,39 @@
-# Essai `mesa-full`
+# Mesa 26.3.1 sur Debian 13
 
-Cette recette locale utilise le paquet source Mesa `26.1.6-1~bpo13+1` pour
-Debian 13. Le même fichier sert pour amd64 et i386. Le paquet source fournit
-les règles qui produisent les différents `.deb`.
+`mesa-full.pacscript` utilise le paquet source Debian `26.3.1-1` et lui applique
+un patch de backport pour LLVM 19 et SPIR-V sur Trixie. La version des binaires
+produits par les règles Debian est `26.3.1-1~bpo13+1`. Une seule recette Mesa
+sert pour amd64 et i386.
+
+Debian 13 a besoin de deux dépendances recompilées localement pour cette version.
+Les recettes ci-dessous construisent libdrm 2.4.134 et les en-têtes
+`venus-protocol-dev` depuis leurs paquets sources Debian. Chaque chroot Mesa
+reçoit les binaires de sa propre architecture.
 
 Depuis le clone du client Debstall, avec le dépôt de recettes voisin dans
-`../recipes`, tester les dépendances sans compiler Mesa.
+`../recipes`, préparer les dépendances puis simuler leur résolution pour Mesa.
 
 ```sh
+set -e
+recipes=../recipes/experiments/mesa-full
+out=$(mktemp -d)
 for arch in amd64 i386; do
+  deps="$out/$arch/deps"
+  ./debstall --clean-build --debian-source --suite trixie --arch "$arch" \
+    --output "$deps" "$recipes/libdrm/libdrm-backport.pacscript"
+  ./debstall --clean-build --debian-source --suite trixie --arch "$arch" \
+    --output "$deps" "$recipes/venus-protocol/venus-protocol-backport.pacscript"
   ./debstall --clean-build --debian-source --check --suite trixie --arch "$arch" \
-    ../recipes/experiments/mesa-full/mesa-full.pacscript
+    --with-debs "$deps" "$recipes/mesa-full.pacscript"
 done
 ```
 
-`--suite stable` fonctionne tant que Debian stable correspond à Trixie.
-`compatible=("debian:trixie")` contrôle le nom de code du chroot.
-`debian_backports=true` donne accès aux paquets binaires de
-`trixie-backports` dans le chroot.
+`--suite stable` convient tant que Debian stable correspond à Trixie.
+`--with-debs` installe les dépendances locales dans le chroot de Mesa. Le
+contrôle avec `--check` s’arrête après la simulation APT des dépendances de
+compilation de Mesa.
 
-Le `.dsc` officiel est conservé à côté du pacscript. Debstall vérifie les
-archives avec ses sommes SHA256. Un exemplaire local, le miroir Debian ou
-Debian Snapshot peuvent fournir les archives tant qu’ils ont les bons fichiers.
-
-Pour adapter un paquet source, ajouter un fichier de patch à côté du pacscript et
-le déclarer dans `debian_source_patches=("mon-backport.patch")`. Debstall applique
-le patch à l’arbre extrait avant de lire les dépendances dans `debian/control`.
-Un paquet ainsi modifié doit avoir une révision distincte dans `debian/changelog`.
-
-Omettre `--check` pour compiler et exporter les `.deb` avec `--output`.
-L’intégration à l’installation et au groupe `mesa` reste à faire.
+Omettre `--check` et définir une sortie dédiée avec `--output` pour compiler
+Mesa. Conserver les `.deb` de libdrm séparément pour les dépendances
+d’exécution. L’essai est hors de l’index des recettes et du flux d’installation
+des groupes Debstall.
