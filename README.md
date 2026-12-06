@@ -1,4 +1,4 @@
-# Dépôt de recettes Pacstall
+# Debstall Recipes
 
 Recettes personnelles pour Debian. Certaines nécessitent des bibliothèques
 multiarch ou des en-têtes de noyau. Vérifiez la compatibilité avec votre système
@@ -7,9 +7,14 @@ i386 doit déjà être activée sur un hôte amd64.
 
 ## Ajouter le dépôt
 
-Une fois la branche de migration publiée, passez l’URL complète de la racine
-brute de cette branche à `pacstall -A`. GitHub fournit cette URL sous la forme
-`https://raw.githubusercontent.com/PROPRIETAIRE/DEPOT/BRANCHE`.
+Avec [Debstall](https://github.com/Xdavius/debstall) ou Pacstall :
+
+```sh
+pacstall -A https://raw.githubusercontent.com/Xdavius/debstall-recipes/main
+```
+
+Pour remplacer une ancienne source, ajoutez la nouvelle URL puis retirez
+l’ancienne entrée avec `pacstall -Rr`.
 
 ## Entretenir les recettes
 
