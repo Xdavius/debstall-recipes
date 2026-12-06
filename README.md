@@ -10,11 +10,11 @@ i386 doit déjà être activée sur un hôte amd64.
 Avec [Debstall](https://github.com/Xdavius/debstall) ou Pacstall :
 
 ```sh
-pacstall -A https://raw.githubusercontent.com/Xdavius/debstall-recipes/main
+debstall -A https://raw.githubusercontent.com/Xdavius/debstall-recipes/main
 ```
 
 Pour remplacer une ancienne source, ajoutez la nouvelle URL puis retirez
-l’ancienne entrée avec `pacstall -Rr`.
+l’ancienne entrée avec `debstall -Rr`.
 
 ## Entretenir les recettes
 
