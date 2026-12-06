@@ -1,0 +1,8 @@
+mesa_26.3.1-1.dsc
+trixie-toolchain.patch
+libdrm/libdrm-backport.pacscript
+libdrm/libdrm_2.4.134-3.dsc
+libdrm/trixie-version.patch
+venus-protocol/venus-protocol-backport.pacscript
+venus-protocol/venus-protocol_1.1.3-1.dsc
+venus-protocol/trixie-version.patch

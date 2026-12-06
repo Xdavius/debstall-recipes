@@ -1,7 +1,7 @@
 --- a/debian/changelog
 +++ b/debian/changelog
 @@ -1 +1,7 @@
-+libdrm (2.4.134-3~bpo13+1) trixie-backports; urgency=medium
++libdrm (2.4.134-3~bpo13+1~debstall1) trixie-backports; urgency=medium
 +
 +  * Rebuild libdrm for Debian 13 for use with Mesa 26.3.1.
 +

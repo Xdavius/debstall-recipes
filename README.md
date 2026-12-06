@@ -7,7 +7,7 @@ i386 doit déjà être activée sur un hôte amd64.
 
 ## Ajouter le dépôt
 
-Avec [Debstall](https://github.com/Xdavius/debstall) ou Pacstall :
+Avec [Debstall](https://github.com/Xdavius/debstall) :
 
 ```sh
 debstall -A https://raw.githubusercontent.com/Xdavius/debstall-recipes/main
