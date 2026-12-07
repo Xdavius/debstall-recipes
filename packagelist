@@ -6,7 +6,6 @@ libstd-rust-dev-arm64
 libstd-rust-dev-i386
 libstrangle
 mangohud
-mangohud-lib32
 mesa
 meson
 modprobed-db

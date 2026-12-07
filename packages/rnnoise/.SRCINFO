@@ -10,6 +10,7 @@ pkgbase = rnnoise
 	makedepends = libtool
 	makedepends = pkg-config
 	license = BSD-3-Clause
+	repology = project: rnnoise-xiph
 	source = https://github.com/xiph/rnnoise/archive/refs/tags/v0.2.tar.gz
 	sha256sums = SKIP
 

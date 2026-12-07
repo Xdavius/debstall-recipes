@@ -16,6 +16,7 @@ pkgbase = noise-suppression-for-voice-git
 	breaks = noise-suppression-for-voice
 	license = GPL-3.0-or-later
 	maintainer = xdavius <xdavius@github.com>
+	repology = project: noise-suppression-for-voice
 	source = https://github.com/werman/noise-suppression-for-voice.git
 	sha256sums = SKIP
 

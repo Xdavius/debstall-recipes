@@ -3,6 +3,7 @@
 # Contributor: Anatol Pomozov <anatol dot pomozov at gmail>
 pkgname="meson"
 gives="meson"
+repology=("project: meson")
 pkgver="1.4.0"
 pkgrel="3"
 pkgdesc="High productivity build system"

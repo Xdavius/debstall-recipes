@@ -10,6 +10,7 @@ pkgbase = xone-dkms-git
 	conflicts = xone-dkms
 	license = GPL-2.0-or-later
 	maintainer = xdavius <xdavius@github.com
+	repology = project: xone
 	source = https://github.com/dlundqvist/xone.git
 	source = microsoft-terms_of_use.html::https://www.microsoft.com/en-us/legal/terms-of-use
 	source = xone_dongle_02e6.cab::https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/03/2ea9591b-f751-442c-80ce-8f4692cdc67b_6b555a3a288153cf04aec6e03cba360afe2fce34.cab

@@ -1,5 +1,6 @@
 pkgname=cardpeek
 gives=cardpeek
+repology=("project: cardpeek")
 pkgver=0.8.4
 pkgrel=3
 pkgdesc="A tool to read-only the contents of smartcards"

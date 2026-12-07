@@ -3,3 +3,6 @@
 *.zip
 *.png
 *.deb
+
+__pycache__/
+*.pyc

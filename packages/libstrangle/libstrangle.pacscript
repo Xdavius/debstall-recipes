@@ -6,6 +6,7 @@
 pkgname="libstrangle"
 gives="libstrangle"
 pkgdesc="Simple FPS Limiter"
+repology=("project: libstrangle")
 pkgver=0.1.1
 pkgrel=2
 arch=('amd64')

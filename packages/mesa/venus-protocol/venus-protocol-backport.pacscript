@@ -1,6 +1,7 @@
 # shellcheck shell=bash
 
 pkgname="venus-protocol-backport"
+repology=("project: venus-protocol")
 pkgver="1.1.3"
 pkgrel="1"
 pkgdesc="Venus protocol headers for Mesa on Debian 13"

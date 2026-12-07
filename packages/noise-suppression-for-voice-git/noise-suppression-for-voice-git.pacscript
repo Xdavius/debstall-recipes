@@ -1,5 +1,6 @@
 pkgname="noise-suppression-for-voice-git"
 gives="noise-suppression-for-voice"
+repology=("project: noise-suppression-for-voice")
 pkgver="1.03.r2.gc1cf430"
 pkgrel=1
 pkgdesc="A real-time noise suppression plugin for voice"

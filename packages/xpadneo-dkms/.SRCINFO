@@ -8,6 +8,7 @@ pkgbase = xpadneo-dkms
 	depends = bluetooth
 	depends = linux-headers-amd64
 	license = GPL3
+	repology = project: xpadneo
 	source = https://github.com/atar-axis/xpadneo/archive/refs/tags/v0.9.6.tar.gz
 	source = drop-etc-files.patch
 	source = rename-marker.patch

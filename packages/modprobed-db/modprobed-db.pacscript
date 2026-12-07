@@ -1,5 +1,6 @@
 pkgname="modprobed-db"
 gives="modprobed-db"
+repology=("project: modprobed-db")
 pkgver="2.46"
 pkgdesc='Keeps track of EVERY kernel module ever used - useful for make localmodconfig'
 arch=('any')

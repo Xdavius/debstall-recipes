@@ -1,5 +1,6 @@
 pkgname="libstd-rust-dev-amd64"
 gives="libstd-rust-dev"
+repology=("project: rust")
 pkgver="1.93.1"
 pkgrel="1"
 pkgdesc="Rust standard library for x86_64-unknown-linux-gnu"

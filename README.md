@@ -2,8 +2,9 @@
 
 Recettes personnelles pour Debian. Certaines nécessitent des bibliothèques
 multiarch ou des en-têtes de noyau. Vérifiez la compatibilité avec votre système
-avant de les installer. Pour libstrangle et les recettes 32 bits, l’architecture
-i386 doit déjà être activée sur un hôte amd64.
+avant de les installer. Pour libstrangle, l’architecture i386 doit déjà être activée sur un hôte amd64.
+MangoHud utilise une [recette unique](packages/mangohud/README.md) compilée
+nativement dans les chroots amd64/i386 ; i386 est proposée en option.
 
 ## Ajouter le dépôt
 
@@ -18,6 +19,11 @@ l’ancienne entrée avec `debstall -Rr`.
 
 ## Entretenir les recettes
 
+Debstall compile les recettes dans un chroot propre par défaut. Ne déclarez
+`clean_build=false` que si une recette doit utiliser l’environnement de l’hôte.
+Les fichiers annexes (patches, scripts, descripteurs `.dsc`) à copier dans le
+chroot sont listés dans `.debstall-files`, un chemin relatif par ligne.
+
 Chaque recette vit dans `packages/<nom>/<nom>.pacscript` avec ses fichiers
 auxiliaires et son `.SRCINFO`. Depuis la racine du dépôt, après une modification :
 
@@ -29,3 +35,54 @@ auxiliaires et son `.SRCINFO`. Depuis la racine du dépôt, après une modificat
 Ajoutez à la révision les changements de `.SRCINFO`, `packagelist` et `srclist`.
 Les anciens fichiers conservés dans `archive/` sont hors de l’index Pacstall.
 Voir le [modèle de dépôt Pacstall](https://github.com/pacstall/pacstall-programs).
+
+## Veille et mises à jour Repology
+
+Toutes les recettes actives, y compris les dépendances imbriquées de Mesa,
+indiquent leur projet avec `repology=("project: nom-repology")`.
+La CI `.github/workflows/repology.yml` tourne chaque jour à 05:23 UTC et peut
+être déclenchée depuis **Actions → Repology updates → Run workflow**.
+Elle utilise une seule branche `automation/repology-updates` et crée ou
+actualise **une PR globale** pour l’ensemble du dépôt.
+
+La comparaison utilise les versions marquées `newest` par Repology. Les
+préversions et versions non fiables sont ignorées ; une recette en avance
+n’est jamais rétrogradée. Le scanner ne source pas les pacscripts.
+Les projets partagés ne sont interrogés qu’une fois et les appels sont
+espacés conformément à la [limite de l’API Repology](https://repology.org/api).
+Une panne de l’API fait échouer le scan avant toute écriture de recette.
+
+Pour les recettes vérifiables, la CI actualise `pkgver`, remet `pkgrel` à 1
+s’il existe et recalcule les sommes de contrôle des nouvelles sources HTTPS,
+pour toutes les architectures déclarées. Elle régénère les `.SRCINFO` et
+les index. Les archives partagées sont téléchargées une seule fois.
+Cela vérifie la disponibilité des sources, **pas la réussite d’une compilation**.
+La PR reste à examiner avant fusion.
+
+Les recettes Git, les patches/fichiers locaux à revalider, les sources Debian
+avec `.dsc`, les versions ambiguës, les URL figées et les sources indisponibles
+sont signalés dans la même PR et dans `.github/repology-report.md`.
+Les sources Debian demandent une mise à jour coordonnée du descripteur,
+des patches et des dépendances ; changer uniquement `pkgver` ne suffit pas.
+ULWGL reste référencé sous son nom historique : son absence de Repology
+est signalée, sans le confondre avec son successeur.
+
+Vérifier sans modifier les recettes :
+
+```sh
+python3 scripts/repology-update.py
+python3 -m unittest discover -s tests -p 'test_repology*.py' -v
+```
+
+Appliquer localement les mises à jour vérifiables :
+
+```sh
+python3 scripts/repology-update.py --apply --body /tmp/repology-pr.md
+```
+
+Sur GitHub, activer **Settings → Actions → General → Workflow permissions →
+Allow GitHub Actions to create and approve pull requests**. Le workflow demande
+les droits `contents: write` et `pull-requests: write` et utilise le
+`GITHUB_TOKEN` fourni par GitHub ; aucun secret personnel n’est nécessaire.
+Voir la [documentation de create-pull-request](https://github.com/peter-evans/create-pull-request#workflow-permissions).
+La CI ne fusionne aucune PR automatiquement.

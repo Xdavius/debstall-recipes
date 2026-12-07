@@ -1,5 +1,6 @@
 pkgname="libstd-rust-dev-i386"
 gives="libstd-rust-dev"
+repology=("project: rust")
 pkgver="1.93.1"
 pkgrel="1"
 pkgdesc="Rust standard library for i686-unknown-linux-gnu"

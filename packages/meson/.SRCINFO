@@ -13,6 +13,7 @@ pkgbase = meson
 	makedepends = python3-tqdm
 	makedepends = python3-typing-extensions
 	license = Apache
+	repology = project: meson
 	source = https://github.com/mesonbuild/meson/releases/download/1.4.0/meson-1.4.0.tar.gz
 	source = 0001-Skip-broken-tests.patch
 	source = 0002-unittests-Add-a-helper-for-copying-source-trees.patch

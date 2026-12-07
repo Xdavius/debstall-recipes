@@ -5,6 +5,7 @@
 pkgname="xpadneo-dkms"
 _gives=xpadneo
 _dkmsname=hid-${_gives}
+repology=("project: xpadneo")
 pkgver=0.9.6
 _pkgver=v${pkgver}
 pkgrel=2

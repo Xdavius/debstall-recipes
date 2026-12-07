@@ -11,8 +11,12 @@ Installer depuis un dépôt configuré contenant cette recette.
 debstall -I mesa
 ```
 
-Debstall choisit l’architecture native et inclut i386 si elle est activée
-sur un hôte amd64. Sur Debian 13, le chroot utilise Trixie et ses backports.
+Debstall compile pour l’architecture native. Si i386 est activée sur un hôte
+amd64, un menu la propose comme architecture supplémentaire, comme pour les
+`optdepends` : `0` pour aucune, `1` ou `Y` pour inclure i386. Avec
+`debstall -IP mesa`, seule l’architecture native est compilée, sans question
+sur les architectures supplémentaires.
+Sur Debian 13, le chroot utilise Trixie et ses backports.
 Debstall compile libdrm 2.4.134 et les en-têtes Venus dans chaque chroot.
 APT installe ensemble les bibliothèques libdrm et les paquets Mesa
 sélectionnés. Les en-têtes de développement et les paquets de test restent

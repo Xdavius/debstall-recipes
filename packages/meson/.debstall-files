@@ -1,0 +1,7 @@
+0001-Skip-broken-tests.patch
+0002-unittests-Add-a-helper-for-copying-source-trees.patch
+0003-tests-Fix-unit-tests-with-high-parallelism.patch
+0004-Revert-rust-recursively-pull-proc-macro-dependencies.patch
+arch-meson
+cross-lib32
+native-clang

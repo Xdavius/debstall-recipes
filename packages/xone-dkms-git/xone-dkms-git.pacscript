@@ -1,5 +1,6 @@
 gives="xone-dkms"
 pkgname="xone-dkms-git"
+repology=("project: xone")
 pkgver=0.5.8
 pkgdesc='Modern Linux driver for Xbox One and Xbox Series X|S controllers'
 url="https://github.com/dlundqvist/xone"

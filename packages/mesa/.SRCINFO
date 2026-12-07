@@ -6,5 +6,6 @@ pkgbase = mesa
 	arch = i386
 	pacdeps = libdrm/libdrm-backport.pacscript
 	compatible = debian:trixie
+	repology = project: mesa
 
 pkgname = mesa

@@ -1,6 +1,7 @@
 # shellcheck shell=bash
 
 pkgname="mesa"
+repology=("project: mesa")
 pkgver="26.3.1"
 pkgrel="1"
 pkgdesc="Mesa built from Debian's source package for amd64 or i386"

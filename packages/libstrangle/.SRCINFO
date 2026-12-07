@@ -17,6 +17,7 @@ pkgbase = libstrangle
 	breaks = libstrangle
 	provides = libstrangle:i386
 	license = GPL3
+	repology = project: libstrangle
 	source = https://gitlab.com/torkel104/libstrangle/-/archive/0.1.1/libstrangle-0.1.1.tar.gz
 	source = fix-compilation-gcc13.patch
 	source = bump-vulkan-version.patch

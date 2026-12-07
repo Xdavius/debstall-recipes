@@ -1,6 +1,7 @@
 # shellcheck shell=bash
 
 pkgname="libdrm-backport"
+repology=("project: libdrm")
 pkgver="2.4.134"
 pkgrel="3"
 pkgdesc="libdrm backport for Mesa on Debian 13"

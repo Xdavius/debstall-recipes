@@ -1,5 +1,6 @@
 pkgname="rnnoise"
 gives="rnnoise"
+repology=("project: rnnoise-xiph")
 pkgver="0.2"
 pkgrel=1
 pkgdesc="Recurrent neural network for audio noise suppression"
