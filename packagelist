@@ -1,9 +1,6 @@
 aic8800d80-wifi-bt-dkms-git
 cardpeek
 goverlay-bin
-libstd-rust-dev-amd64
-libstd-rust-dev-arm64
-libstd-rust-dev-i386
 libstrangle
 mangohud
 mesa
