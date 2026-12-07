@@ -1,4 +1,3 @@
-aic8800d80-wifi-bt-dkms-git
 cardpeek
 goverlay-bin
 libstrangle
@@ -6,11 +5,6 @@ mangohud
 mesa
 meson
 modprobed-db
-noise-suppression-for-voice-git
-qt6pas:pkgbase
-qt6pas:libqt6pas-dev
-qt6pas:libqt6pas6
-rnnoise
 rust-bin:pkgbase
 rust-bin:rustfmt
 rust-bin:rust-src
@@ -18,6 +12,3 @@ rust-bin:rust-clippy
 rust-bin:cargo
 rust-bin:rustc
 rust-bin:libstd-rust-dev
-ulwgl-git
-xone-dkms-git
-xpadneo-dkms
