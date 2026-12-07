@@ -1,3 +1,4 @@
 fix-compilation-gcc13.patch
 bump-vulkan-version.patch
 glibc-dlsym.patch
+check-dlsym.c

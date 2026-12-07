@@ -1,7 +1,7 @@
 # MangoHud : une recette, deux architectures
 
 La recette `mangohud` remplace `mangohud` et `mangohud-lib32`. Elle produit
-`mangohud:amd64` ou `mangohud:i386`, à la même version, avec `Multi-Arch: same`.
+`mangohud:amd64` ou `mangohud:i386`, à la même version, avec `coinstallable=true`.
 La compilation utilise les sources amont 0.8.4 et conserve NVML et XNVCtrl
 pour les mesures des GPU Nvidia.
 
@@ -23,15 +23,14 @@ Pour exporter explicitement une architecture depuis les clones locaux :
 
 Chaque chroot installe ses propres dépendances natives. Aucun compilateur
 multilib, `-m32`, `PKG_CONFIG_PATH` forcé ou changement artificiel de `CARCH`
-n’est nécessaire. `dpkg-architecture` choisit `x86_64-linux-gnu` ou
-`i386-linux-gnu` pour les bibliothèques. Meson produit des manifestes Vulkan
+n’est nécessaire. Debstall fournit le répertoire `libdir` adapté à chaque architecture. Meson produit des manifestes Vulkan
 distincts (`MangoHud.x86_64.json` / `MangoHud.x86.json`).
 
 Le lanceur commun utilise le jeton dynamique `$LIB`, afin de sélectionner
 les bibliothèques du jeu lancé. Les fichiers communs sont installés sur les
 deux architectures pour permettre également une installation i386 seule.
-`dpkg-shlibdeps` calcule les dépendances d’exécution pour l’ABI construite ;
-les bibliothèques chargées dynamiquement sont déclarées séparément.
+`autodepends=true` demande à Debstall de calculer les dépendances des fichiers ELF installés.
+Les bibliothèques chargées dynamiquement sont déclarées dans `depends`.
 Les outils annexes mangoapp, mangohudctl et mangoplot sont désactivés.
 
 L’ancienne recette `mangohud-lib32` avait déjà `gives="mangohud"` : le nom

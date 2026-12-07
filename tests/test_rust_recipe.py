@@ -33,14 +33,14 @@ class RustRecipeTests(unittest.TestCase):
                 script=r'''
 set -euo pipefail
 source "$TEST_RECIPE"
-readelf() { return 0; }
-dpkg-shlibdeps() { printf 'shlibs:Depends=libc6 (>= 2.38), zlib1g (>= 1.2)\n'; }
 prepare
 for pacname in rustc cargo rustfmt rust-clippy rust-src libstd-rust-dev; do
  pkgdir="$srcdir/out/$pacname"
- safeenv="$srcdir/$pacname.env"
- mkdir -p "$pkgdir"
- "package_$pacname"
+ (
+   mkdir -p "$pkgdir"
+   "package_$pacname"
+   declare -p autodepends depends coinstallable 2>/dev/null > "$srcdir/$pacname.env" || :
+ )
 done
 '''
                 env=dict(os.environ,CARCH=arch,srcdir=str(root),TEST_RECIPE=str(RECIPE))
@@ -55,8 +55,10 @@ done
                 for name in ('rustc','cargo','rustfmt','rust-clippy'):
                     metadata=(root/f'{name}.env').read_text()
                     self.assertIn('=1.93.1-pacstall2',metadata)
-                    self.assertIn('libc6>=2.38',metadata)
-                self.assertIn('Multi-Arch: same',(root/'libstd-rust-dev.env').read_text())
+                    self.assertIn('autodepends="true"',metadata)
+                    self.assertNotIn('coinstallable=',metadata)
+                self.assertIn('coinstallable="true"',(root/'libstd-rust-dev.env').read_text())
+                self.assertIn('autodepends="false"',(root/'rust-src.env').read_text())
                 owners={}
                 for package in out.iterdir():
                     for file in package.rglob('*'):

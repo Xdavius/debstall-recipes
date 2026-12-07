@@ -6,11 +6,13 @@ arch=("amd64" "i386")
 compatible=("debian:trixie")
 # Compiler executables for different architectures cannot share /usr/bin.
 multiarch=false
+autodepends=true
+private_libdirs=("_rust-stage/usr/lib")
 repology=("project: rust")
 url="https://www.rust-lang.org/"
 license=("MIT" "Apache-2.0")
 maintainer=("xdavius <xdavius@github.com>" "aKqir24 <aKqir24@github.com>")
-makedepends=("dpkg-dev" "binutils" "zlib1g-dev")
+makedepends=("zlib1g-dev")
 pkgname=("rustc" "cargo" "rustfmt" "rust-clippy" "rust-src" "libstd-rust-dev")
 
 source=("https://static.rust-lang.org/dist/rust-src-${pkgver}.tar.xz")
@@ -77,10 +79,8 @@ prepare() {
 }
 
 _rust_package() {
-  local archive="$1" component="$2" target library shlibs dependency
-  local -a libraries=() runtime=()
+  local archive="$1" component="$2" target
   target="$(_rust_target)" || return 1
-  case "$pacname" in rust-src|libstd-rust-dev) depends=() ;; esac
   [[ $component != rust-std ]] || component="rust-std-${target}"
   _rust_copy_component "$archive" "$component" "${pkgdir}/usr" || return 1
   # Common Rust notices belong to rustc, never to several different packages.
@@ -91,36 +91,7 @@ _rust_package() {
   install -m644 "${srcdir}/rustc-${pkgver}-${target}/LICENSE-MIT" \
     "${pkgdir}/usr/share/doc/${pacname}/copyright" || return 1
   install -m644 "${srcdir}/rustc-${pkgver}-${target}/LICENSE-APACHE" \
-    "${pkgdir}/usr/share/doc/${pacname}/LICENSE-APACHE" || return 1
-
-  if [[ $pacname == libstd-rust-dev ]]; then
-    custom_fields=("Multi-Arch: same")
-    declare -p custom_fields >> "$safeenv"
-  else
-    printf 'unset custom_fields\n' >> "$safeenv"
-  fi
-  if [[ $pacname != rust-src ]]; then
-    while IFS= read -r -d '' library; do
-      readelf -h "$library" >/dev/null 2>&1 || continue
-      libraries+=("-e${library}")
-    done < <(find "${pkgdir}/usr" -type f \( -perm /111 -o -name '*.so*' \) -print0)
-    if ((${#libraries[@]})); then
-      mkdir -p "${srcdir}/debian"
-      printf 'Source: rust-bin\n\nPackage: %s\nArchitecture: any\n' "$pacname" > "${srcdir}/debian/control"
-      cd "$srcdir" || return 1
-      # Upstream private Rust/LLVM libraries have no Debian shlibs records.
-      # Their provider is either this package or the exact-version rustc dependency.
-      shlibs="$(dpkg-shlibdeps --ignore-missing-info -O \
-        -l"${srcdir}/_rust-stage/usr/lib" "${libraries[@]}")" || return 1
-      [[ $shlibs == shlibs:Depends=* ]] || return 1
-      IFS=',' read -ra runtime <<< "${shlibs#shlibs:Depends=}"
-      for dependency in "${runtime[@]}"; do
-        dependency="$(sed -E 's/[()]//g; s/[[:space:]]//g' <<< "$dependency")"
-        [[ -z $dependency ]] || depends+=("$dependency")
-      done
-    fi
-  fi
-  declare -p depends >> "$safeenv"
+    "${pkgdir}/usr/share/doc/${pacname}/LICENSE-APACHE"
 }
 
 package_rustc() {
@@ -150,10 +121,12 @@ package_rust-clippy() {
 package_rust-src() {
   pkgdesc="Rust standard library sources"
   arch=("all")
+  autodepends=false
   _rust_package rust-src rust-src
 }
 
 package_libstd-rust-dev() {
   pkgdesc="Rust standard library for the native architecture"
+  coinstallable=true
   _rust_package rust-std rust-std
 }
