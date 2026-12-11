@@ -10,6 +10,7 @@ compatible=("debian:trixie")
 
 debian_source="mesa_${pkgver}-1.dsc"
 debian_backports=true
+clean_build_on_disk=true
 debian_source_patches=("trixie-toolchain.patch")
 pacbuilddeps=(
   "venus-protocol/venus-protocol-backport.pacscript"

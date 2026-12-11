@@ -16,7 +16,8 @@ amd64, un menu la propose comme architecture supplémentaire, comme pour les
 `optdepends` : `0` pour aucune, `1` ou `Y` pour inclure i386. Avec
 `debstall -IP mesa`, seule l’architecture native est compilée, sans question
 sur les architectures supplémentaires.
-Sur Debian 13, le chroot utilise Trixie et ses backports.
+Sur Debian 13, le chroot utilise Trixie et ses backports. La recette demande
+`/var/tmp` pour les fichiers de compilation de Mesa.
 Debstall compile libdrm 2.4.134, les en-têtes Venus et `wayland-protocols`
 1.50 dans chaque chroot. Meson exige au moins la version 1.49 des protocoles
 Wayland et Trixie Backports fournit la version 1.47. La recette utilise
