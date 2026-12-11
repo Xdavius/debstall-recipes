@@ -1,8 +1,8 @@
 pkgname="modprobed-db"
 gives="modprobed-db"
 repology=("project: modprobed-db")
-pkgver="2.46"
-pkgrel=2
+pkgver="2.52"
+pkgrel="1"
 pkgdesc='Keeps track of EVERY kernel module ever used - useful for make localmodconfig'
 arch=('all')
 license=('MIT')
@@ -12,7 +12,7 @@ replaces=("${pkgname}-git")
 breaks=("${pkgname}-git")
 url="https://wiki.archlinux.org/index.php/Modprobed-db"
 source=("https://github.com/graysky2/${gives}/archive/v${pkgver}.tar.gz")
-sha256sums=('34a0cd3fa67efea8a2ba657d90ce2f5e3ef480babb7f3bcae6c13bac1eb4eeab')
+sha256sums=("bc721402a728a397e49c30d748e05f3fd63454bee3211110c3cb351d92952fcc")
 
 build() {
   cd "${pkgname}-${pkgver}"

@@ -1,6 +1,6 @@
 pkgbase="rust-bin"
-pkgver="1.93.1"
-pkgrel=2
+pkgver="1.100.1"
+pkgrel="1"
 pkgdesc="Native Rust toolchain from verified upstream binary components"
 arch=("amd64" "i386")
 compatible=("debian:trixie")
@@ -16,7 +16,7 @@ makedepends=("zlib1g-dev")
 pkgname=("rustc" "cargo" "rustfmt" "rust-clippy" "rust-src" "libstd-rust-dev")
 
 source=("https://static.rust-lang.org/dist/rust-src-${pkgver}.tar.xz")
-sha256sums=("7ade6b2ef03a3b7a614d54df6637a97d18144690bd49daab63bd4b22e0e6bac0")
+sha256sums=("7fa2b6310c255785f6567c5745b38a7c75070703f777d0c8c53a867019b31128")
 
 source_amd64=(
   "https://static.rust-lang.org/dist/rustc-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
@@ -25,13 +25,11 @@ source_amd64=(
   "https://static.rust-lang.org/dist/rustfmt-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
   "https://static.rust-lang.org/dist/clippy-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
 )
-sha256sums_amd64=(
-  "b9db2636f5a101c4cdaf46a26f8a0c8e4b5767ecdb02ae9c7ccc3ead577732bc"
-  "82c4e41268f1741e4eb68796aeb6ca5042406ae858dd56144155c4ef8d87d8b6"
-  "dbf12e8fd2a245a6bdd9f6c8df267cb2c25b0c56866ee91d8321337df0a00ddb"
-  "2ad6fa7ad2b5e42e1ca39299039ea0110b8cb2a45847553e4cbab82181a351e0"
-  "60c0ce83ecc1700de724404a928c30d096c178a610c6707d4f06cee25284cc02"
-)
+sha256sums_amd64=("e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
+  "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
+  "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
+  "26c96dbf9253c9be9c340233d91ca9e385095335fd8a97a2698373e188620461"
+  "b52b5e99cefde12a46f861c39f335a4fc441e5c56bddf1f4884536ebf29a6fd7")
 
 source_i386=(
   "https://static.rust-lang.org/dist/rustc-${pkgver}-i686-unknown-linux-gnu.tar.xz"
@@ -40,13 +38,11 @@ source_i386=(
   "https://static.rust-lang.org/dist/rustfmt-${pkgver}-i686-unknown-linux-gnu.tar.xz"
   "https://static.rust-lang.org/dist/clippy-${pkgver}-i686-unknown-linux-gnu.tar.xz"
 )
-sha256sums_i386=(
-  "32ea9b7bd22a2ce72623165180f515d7ec16551c0e7fcc52014cc14df35ed820"
-  "5da891898d3ddbbb6c3306a9b3b2c63b1b36b1b6bf54936a77eac0840206c12e"
-  "10cb7df4b0fbdb0b8566f8194f340c1220e178280dde518d8c85e857cf4ad9c8"
-  "db97e2120beb3f8cf6cd9038d1c53de7b1cf2799bae3b0672ceec2437a4837e6"
-  "457c2a85a7f24f6149b3e0f38dd24e91a95f608da7763e4fdf40f2c6632a7a3e"
-)
+sha256sums_i386=("8754f7253381f0077af902f4c2d5ae5ae9488746ded20905cbd75b059d3c1ff2"
+  "886ccdf09509dfed05f40ec33eba7864a1a4a7c97d4a33ae57e5212d64c13b31"
+  "b6d6c314dd1ac22f0fc717bc1eadb31958ee4887041200cfe7b714484e6860ae"
+  "b015fe1f7a46d801170d8197dcaa569b00c424b02d891c1ff739cb9b001e789c"
+  "8ac0f2ed49bf9500bf2107f94b2d3cbd2aec24e641017d50391f70a676c52b46")
 
 _rust_target() {
   case "$CARCH" in
