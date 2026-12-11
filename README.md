@@ -8,7 +8,9 @@ nativement dans les chroots amd64/i386 ; i386 est proposée en option.
 
 ## Ajouter le dépôt
 
-Avec [Debstall](https://github.com/Xdavius/debstall) :
+Une installation neuve de [Debstall](https://github.com/Xdavius/debstall)
+utilise déjà ce dépôt. Si vous avez conservé une liste de dépôts existante,
+vous pouvez y ajouter la branche `main` avec cette commande :
 
 ```sh
 debstall -A https://raw.githubusercontent.com/Xdavius/debstall-recipes/main
