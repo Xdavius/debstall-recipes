@@ -1,8 +1,8 @@
 # Mesa 26.3.1 sur Debian 13
 
 `mesa.pacscript` utilise le paquet source Debian `26.3.1-1` et lui applique
-un patch de backport pour LLVM 19 et SPIR-V sur Trixie. La version des binaires
-produits par les règles Debian est `26.3.1-1~bpo13+1~debstall1`. Une seule recette Mesa
+un patch de backport pour LLVM 19, SPIR-V et Wayland sur Trixie. La version des binaires
+produits par les règles Debian est `26.3.1-1~bpo13+1~debstall2`. Une seule recette Mesa
 sert pour amd64 et i386.
 
 Installer depuis un dépôt configuré contenant cette recette.
@@ -17,7 +17,11 @@ amd64, un menu la propose comme architecture supplémentaire, comme pour les
 `debstall -IP mesa`, seule l’architecture native est compilée, sans question
 sur les architectures supplémentaires.
 Sur Debian 13, le chroot utilise Trixie et ses backports.
-Debstall compile libdrm 2.4.134 et les en-têtes Venus dans chaque chroot.
+Debstall compile libdrm 2.4.134, les en-têtes Venus et `wayland-protocols`
+1.50 dans chaque chroot. Meson exige au moins la version 1.49 des protocoles
+Wayland et Trixie Backports fournit la version 1.47. La recette utilise
+aussi `cbindgen-web` de Debian 13 pour satisfaire le minimum de 0.28 exigé
+par les pilotes Nouveau.
 APT installe ensemble les bibliothèques libdrm et les paquets Mesa
 sélectionnés. Les en-têtes de développement et les paquets de test restent
 dans les chroots. Le groupe installé s’affiche avec `debstall -L`.

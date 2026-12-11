@@ -3,15 +3,18 @@
 pkgname="mesa"
 repology=("project: mesa")
 pkgver="26.3.1"
-pkgrel="1"
+pkgrel="2"
 pkgdesc="Mesa built from Debian's source package for amd64 or i386"
 arch=("amd64" "i386")
 compatible=("debian:trixie")
 
-debian_source="mesa_${pkgver}-${pkgrel}.dsc"
+debian_source="mesa_${pkgver}-1.dsc"
 debian_backports=true
 debian_source_patches=("trixie-toolchain.patch")
-pacbuilddeps=("venus-protocol/venus-protocol-backport.pacscript")
+pacbuilddeps=(
+  "venus-protocol/venus-protocol-backport.pacscript"
+  "wayland-protocols/wayland-protocols-backport.pacscript"
+)
 pacdeps=("libdrm/libdrm-backport.pacscript")
 debian_runtime=(
   "libegl-mesa0" "libgbm1" "libgl1-mesa-dri" "libglx-mesa0"

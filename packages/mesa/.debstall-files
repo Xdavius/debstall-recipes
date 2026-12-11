@@ -6,3 +6,6 @@ libdrm/trixie-version.patch
 venus-protocol/venus-protocol-backport.pacscript
 venus-protocol/venus-protocol_1.1.3-1.dsc
 venus-protocol/trixie-version.patch
+wayland-protocols/wayland-protocols-backport.pacscript
+wayland-protocols/wayland-protocols_1.50-1.dsc
+wayland-protocols/trixie-version.patch

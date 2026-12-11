@@ -1,9 +1,9 @@
 --- a/debian/changelog
 +++ b/debian/changelog
 @@ -0,0 +1,6 @@
-+mesa (26.3.1-1~bpo13+1~debstall1) trixie-backports; urgency=medium
++mesa (26.3.1-1~bpo13+1~debstall2) trixie-backports; urgency=medium
 +
-+  * Build Mesa 26.3.1 for Debian 13 with LLVM 19.
++  * Build Mesa 26.3.1 for Debian 13 with LLVM 19 and Wayland protocols 1.49 or newer.
 +
 + -- Debstall <debstall@localhost>  Sun, 06 Dec 2026 00:00:00 +0000
 +
@@ -17,6 +17,9 @@
 +LLVM_VERSION = 19
 --- a/debian/control
 +++ b/debian/control
+@@ -11 +11 @@
+- cbindgen (>= 0.25) [amd64 arm64 armhf i386 loong64 ppc64el riscv64 x32],
++ cbindgen-web (>= 0.28) [amd64 arm64 armhf i386 loong64 ppc64el riscv64 x32],
 @@ -16,4 +16,4 @@
 - libclang-22-dev [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
 - libclang-cpp22-dev [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
@@ -37,11 +40,20 @@
 @@ -63 +63 @@
 - spirv-tools-dev (>= 2025.1~rc1) [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
 + spirv-tools (>= 2025.1~rc1) [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
+@@ -66 +66 @@
+- wayland-protocols (>= 1.41),
++ wayland-protocols (>= 1.49),
 @@ -287 +287 @@
 - libclc-22,
 + libclc-19,
 --- a/debian/control.in
 +++ b/debian/control.in
+@@ -11 +11 @@
+- cbindgen (>= 0.25) [@RUSTICL_ARCHS@],
++ cbindgen-web (>= 0.28) [@RUSTICL_ARCHS@],
 @@ -63 +63 @@
 - spirv-tools-dev (>= 2025.1~rc1) [@LLVM_ARCHS@],
 + spirv-tools (>= 2025.1~rc1) [@LLVM_ARCHS@],
+@@ -66 +66 @@
+- wayland-protocols (>= 1.41),
++ wayland-protocols (>= 1.49),
