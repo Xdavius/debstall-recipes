@@ -1,3 +1,4 @@
+brave-repo
 cardpeek
 goverlay-bin
 libstrangle
@@ -6,6 +7,7 @@ mesa
 meson
 modprobed-db
 nvidia-cuda-repo
+nvidia-repo
 rust-bin:pkgbase
 rust-bin:rustfmt
 rust-bin:rust-src
@@ -13,3 +15,4 @@ rust-bin:rust-clippy
 rust-bin:cargo
 rust-bin:rustc
 rust-bin:libstd-rust-dev
+vscodium-repo

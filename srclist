@@ -1,6 +1,26 @@
 ### Auto-generated for pacstall-programs
 ### DO NOT EDIT. Use scripts/srcinfo.sh to build.
 ---
+pkgbase = brave-repo
+	pkgver = 1.0
+	pkgrel = 1
+	pkgdesc = Official Brave Browser stable APT repository
+	url = https://brave.com/linux/
+	apt_repo_url = https://brave-browser-apt-release.s3.brave.com/
+	apt_repo_key = brave-browser-archive-keyring.gpg
+	apt_repo_suite = stable
+	arch = amd64
+	arch = arm64
+	compatible = debian:bookworm
+	compatible = debian:trixie
+	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
+	source = brave-browser-archive-keyring.gpg
+	apt_repo_components = main
+	apt_repo_packages = brave-browser: Brave Browser stable
+	sha256sums = c85e85aa3d1783ffaa649ee8dbbc22af7f87192d304602d37e3018226b394788
+
+pkgname = brave-repo
+---
 pkgbase = cardpeek
 	gives = cardpeek
 	pkgver = 0.8.4
@@ -176,11 +196,12 @@ pkgname = modprobed-db
 ---
 pkgbase = nvidia-cuda-repo
 	pkgver = 1.1
-	pkgrel = 3
-	pkgdesc = NVIDIA CUDA APT repository for Debian 12 and 13
+	pkgrel = 4
+	pkgdesc = NVIDIA CUDA APT repository (legacy name, use nvidia-repo)
 	url = https://developer.nvidia.com/cuda-downloads
 	arch = amd64
 	conflicts = cuda-keyring
+	conflicts = nvidia-repo
 	compatible = debian:bookworm
 	compatible = debian:trixie
 	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
@@ -193,6 +214,28 @@ pkgbase = nvidia-cuda-repo
 	sha256sums = 77f0992eb9dfa444422b86e9857599df03172b2b0f9cf58047bc49ff66034bbe
 
 pkgname = nvidia-cuda-repo
+---
+pkgbase = nvidia-repo
+	pkgver = 1.1
+	pkgrel = 4
+	pkgdesc = NVIDIA DRIVERS and CUDA APT repository
+	url = https://developer.nvidia.com/cuda-downloads
+	arch = amd64
+	conflicts = cuda-keyring
+	conflicts = nvidia-cuda-repo
+	replaces = nvidia-cuda-repo
+	compatible = debian:bookworm
+	compatible = debian:trixie
+	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
+	source = cuda-archive-keyring-debian12.gpg
+	source = cuda-archive-keyring.gpg
+	apt_repo_packages = nvidia-open: Driver with open kernel modules
+	apt_repo_packages = cuda-drivers: Driver with proprietary kernel modules
+	apt_repo_packages = cuda-toolkit: CUDA development toolkit
+	sha256sums = 25100d6f2eccaee7d6719a70e3c0c6145064aa9edc2c32148f693ac4c524a376
+	sha256sums = 77f0992eb9dfa444422b86e9857599df03172b2b0f9cf58047bc49ff66034bbe
+
+pkgname = nvidia-repo
 ---
 pkgbase = rust-bin
 	pkgver = 1.93.1
@@ -262,3 +305,25 @@ pkgname = rust-src
 pkgname = libstd-rust-dev
 	pkgdesc = Rust standard library for the native architecture
 	coinstallable = true
+---
+pkgbase = vscodium-repo
+	pkgver = 1.0
+	pkgrel = 1
+	pkgdesc = VSCodium APT repository
+	url = https://repo.vscodium.dev/
+	apt_repo_url = https://repo.vscodium.dev/deb/
+	apt_repo_key = vscodium-archive-keyring.gpg
+	apt_repo_suite = vscodium
+	arch = amd64
+	arch = arm64
+	arch = armhf
+	compatible = debian:bookworm
+	compatible = debian:trixie
+	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
+	source = vscodium-archive-keyring.gpg
+	apt_repo_components = main
+	apt_repo_packages = codium: VSCodium stable
+	apt_repo_packages = codium-insiders: VSCodium Insiders
+	sha256sums = 903df70d6b117fe9bd25de5456be3ac5ea45fed3220499e9521cda2cd064e92f
+
+pkgname = vscodium-repo

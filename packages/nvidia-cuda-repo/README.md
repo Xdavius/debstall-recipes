@@ -1,32 +1,14 @@
-# NVIDIA CUDA repository for Debian 12 and 13
+# NVIDIA CUDA repository (legacy recipe name)
 
-This recipe configures the signed NVIDIA CUDA repository for amd64. It chooses
-the NVIDIA archive and its public key based on the installed Debian release.
+This entry remains available for installations already using
+`nvidia-cuda-repo`. For new installations, use [nvidia-repo](../nvidia-repo/).
 
-| Debian release | NVIDIA archive |
-| --- | --- |
-| Debian 12 Bookworm | `debian12/x86_64` |
-| Debian 13 Trixie | `debian13/x86_64` |
-
-Both keys come from NVIDIA's `cuda-keyring_1.1-1_all.deb` for the corresponding
-release. The package installs the key for the active suite.
-
-After upgrading Debian, `debstall -Lu` lists a newer compatible recipe and
-`debstall -Up` applies it before updating other recipes. This path requires
-a recipe revision newer than the one already installed.
+To migrate an existing installation, update Debstall and run:
 
 ```sh
-debstall -I nvidia-cuda-repo
-debstall --repo-packages nvidia-cuda-repo cuda-toolkit
+debstall -I nvidia-repo
 debstall -L --groups
 ```
 
-Choose `nvidia-open` for the driver with open kernel modules,
-`cuda-drivers` for the driver with proprietary kernel modules, or
-`cuda-toolkit` for the development toolkit. Choose a single driver flavor.
-You can keep the repository by itself and come back to the menu later.
-Consult the NVIDIA Debian driver guide for kernel headers and the required
-Debian repository components. The recipe is an alternative to the vendor
-`cuda-keyring` package for the same source.
-
-[NVIDIA Debian driver guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/latest/debian.html)
+Debstall replaces the old repository package and moves the previously selected
+driver and CUDA packages to the new group.

@@ -1,0 +1,21 @@
+pkgbase = nvidia-repo
+	pkgver = 1.1
+	pkgrel = 4
+	pkgdesc = NVIDIA DRIVERS and CUDA APT repository
+	url = https://developer.nvidia.com/cuda-downloads
+	arch = amd64
+	conflicts = cuda-keyring
+	conflicts = nvidia-cuda-repo
+	replaces = nvidia-cuda-repo
+	compatible = debian:bookworm
+	compatible = debian:trixie
+	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
+	source = cuda-archive-keyring-debian12.gpg
+	source = cuda-archive-keyring.gpg
+	apt_repo_packages = nvidia-open: Driver with open kernel modules
+	apt_repo_packages = cuda-drivers: Driver with proprietary kernel modules
+	apt_repo_packages = cuda-toolkit: CUDA development toolkit
+	sha256sums = 25100d6f2eccaee7d6719a70e3c0c6145064aa9edc2c32148f693ac4c524a376
+	sha256sums = 77f0992eb9dfa444422b86e9857599df03172b2b0f9cf58047bc49ff66034bbe
+
+pkgname = nvidia-repo

@@ -1,13 +1,13 @@
 pkgname=nvidia-cuda-repo
 pkgver=1.1
-pkgrel=3
-pkgdesc='NVIDIA CUDA APT repository for Debian 12 and 13'
+pkgrel=4
+pkgdesc='NVIDIA CUDA APT repository (legacy name, use nvidia-repo)'
 maintainer=('Xdavius <66792063+Xdavius@users.noreply.github.com>')
 arch=('amd64')
 clean_build=false
 compatible=('debian:bookworm' 'debian:trixie')
 url='https://developer.nvidia.com/cuda-downloads'
-conflicts=('cuda-keyring')
+conflicts=('cuda-keyring' 'nvidia-repo')
 
 case "${CDISTRO:-}" in
     debian:bookworm)
