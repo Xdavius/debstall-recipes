@@ -196,10 +196,11 @@ pkgname = modprobed-db
 ---
 pkgbase = nvidia-repo
 	pkgver = 1.1
-	pkgrel = 4
+	pkgrel = 5
 	pkgdesc = NVIDIA DRIVERS and CUDA APT repository
 	url = https://developer.nvidia.com/cuda-downloads
 	arch = amd64
+	optdepends = linux-headers-amd64: Debian amd64 kernel headers for NVIDIA DKMS
 	conflicts = cuda-keyring
 	conflicts = nvidia-cuda-repo
 	replaces = nvidia-cuda-repo

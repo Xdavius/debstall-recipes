@@ -1,6 +1,6 @@
 pkgname=nvidia-repo
 pkgver=1.1
-pkgrel=4
+pkgrel=5
 pkgdesc='NVIDIA DRIVERS and CUDA APT repository'
 maintainer=('Xdavius <66792063+Xdavius@users.noreply.github.com>')
 arch=('amd64')
@@ -9,6 +9,7 @@ compatible=('debian:bookworm' 'debian:trixie')
 url='https://developer.nvidia.com/cuda-downloads'
 conflicts=('cuda-keyring' 'nvidia-cuda-repo')
 replaces=('nvidia-cuda-repo')
+optdepends=('linux-headers-amd64: Debian amd64 kernel headers for NVIDIA DKMS')
 
 case "${CDISTRO:-}" in
     debian:bookworm)
