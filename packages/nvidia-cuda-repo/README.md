@@ -1,8 +1,19 @@
-# NVIDIA CUDA repository for Debian 13
+# NVIDIA CUDA repository for Debian 12 and 13
 
-This recipe configures the signed NVIDIA CUDA repository for Debian 13 amd64.
-The package includes the archive key extracted from NVIDIA's Debian 13
-`cuda-keyring_1.1-1_all.deb` and an APT source scoped to that key.
+This recipe configures the signed NVIDIA CUDA repository for amd64. It chooses
+the NVIDIA archive and its public key based on the installed Debian release.
+
+| Debian release | NVIDIA archive |
+| --- | --- |
+| Debian 12 Bookworm | `debian12/x86_64` |
+| Debian 13 Trixie | `debian13/x86_64` |
+
+Both keys come from NVIDIA's `cuda-keyring_1.1-1_all.deb` for the corresponding
+release. The package installs the key for the active suite.
+
+After upgrading Debian, `debstall -Lu` lists a newer compatible recipe and
+`debstall -Up` applies it before updating other recipes. This path requires
+a recipe revision newer than the one already installed.
 
 ```sh
 debstall -I nvidia-cuda-repo
