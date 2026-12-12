@@ -129,8 +129,8 @@ function srcinfo.vars() {
   local _distros _vars _archs _sums distros \
     vars="gives depends makedepends optdepends pacdeps checkdepends provides conflicts breaks replaces enhances recommends suggests makeconflicts checkconflicts source" \
     sums="b2 sha512 sha384 sha256 sha224 sha1 md5"
-  allvars=(pkgname gives pkgver pkgrel epoch pkgdesc url priority multiarch autodepends coinstallable)
-  allars=(arch depends makedepends checkdepends optdepends pacdeps conflicts makeconflicts checkconflicts breaks replaces provides enhances recommends suggests incompatible compatible backup mask noextract nosubmodules license maintainer repology custom_fields private_libdirs source)
+  allvars=(pkgname gives pkgver pkgrel epoch pkgdesc url priority multiarch autodepends coinstallable apt_repo_url apt_repo_key apt_repo_suite)
+  allars=(arch depends makedepends checkdepends optdepends pacdeps conflicts makeconflicts checkconflicts breaks replaces provides enhances recommends suggests incompatible compatible backup mask noextract nosubmodules license maintainer repology custom_fields private_libdirs source apt_repo_components apt_repo_packages)
   distros=$(awk '{sub(/\/.*/, "", $1); gsub(/:$/, "", $1); distros=distros $1 " "} END {sub(/ $/, "", distros); print distros}' distrolist)
   _distros="{${distros// /,}}" _vars="{${vars// /,}}" _sums="{${sums// /,}}"
   eval "allars+=(${_sums}sums ${_vars}_${_distros} ${_sums}sums_${_distros})"

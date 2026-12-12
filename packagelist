@@ -5,6 +5,7 @@ mangohud
 mesa
 meson
 modprobed-db
+nvidia-cuda-repo
 rust-bin:pkgbase
 rust-bin:rustfmt
 rust-bin:rust-src
