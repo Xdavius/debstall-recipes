@@ -1,8 +1,10 @@
 pkgname=nvidia-cuda-repo
 pkgver=1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='NVIDIA CUDA APT repository for Debian 13'
+maintainer=('Xdavius <66792063+Xdavius@users.noreply.github.com>')
 arch=('amd64')
+clean_build=false
 compatible=('debian:trixie')
 url='https://developer.nvidia.com/cuda-downloads'
 conflicts=('cuda-keyring')

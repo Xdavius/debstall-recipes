@@ -1,6 +1,6 @@
 pkgbase = nvidia-cuda-repo
 	pkgver = 1.1
-	pkgrel = 1
+	pkgrel = 2
 	pkgdesc = NVIDIA CUDA APT repository for Debian 13
 	url = https://developer.nvidia.com/cuda-downloads
 	apt_repo_url = https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/
@@ -8,6 +8,7 @@ pkgbase = nvidia-cuda-repo
 	arch = amd64
 	conflicts = cuda-keyring
 	compatible = debian:trixie
+	maintainer = Xdavius <66792063+Xdavius@users.noreply.github.com>
 	source = cuda-archive-keyring.gpg
 	apt_repo_packages = nvidia-open: Driver with open kernel modules
 	apt_repo_packages = cuda-drivers: Driver with proprietary kernel modules
