@@ -132,6 +132,7 @@ pkgname = mangohud
 pkgbase = mesa
 	pkgver = 26.3.1
 	pkgrel = 2
+	debian_version = 26.3.1-1~bpo13+1~debstall2
 	pkgdesc = Mesa built from Debian's source package for amd64 or i386
 	arch = amd64
 	arch = i386
