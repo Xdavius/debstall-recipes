@@ -70,23 +70,23 @@ pkgname = debstall
 ---
 pkgbase = goverlay-bin
 	gives = goverlay
-	pkgver = 1.8.1
+	pkgver = 2.0
 	pkgdesc = Graphical UI to help manage Linux overlays
+	url = https://github.com/benjamimgois/goverlay
 	arch = amd64
-	depends = mangohud
-	depends = qt6ct
-	depends = adwaita-qt6
-	depends = libqt6pas6
+	depends = fontconfig
+	depends = curl
+	depends = ca-certificates
+	depends = git
 	optdepends = mesa-utils: OpenGL preview
 	optdepends = vulkan-tools: Vulkan preview
-	optdepends = vkbasalt: Configure vkBasalt
 	optdepends = libnotify-bin: Desktop notifications
+	recommends = mangohud
+	recommends = vkbasalt
 	maintainer = xdavius <xdavius@github.com>
 	repology = project: goverlay
-	source = https://github.com/benjamimgois/goverlay/releases/download/1.8.1/goverlay_1_8_1.tar.xz
-	source = https://raw.githubusercontent.com/benjamimgois/goverlay/master/data/icons/128x128/goverlay.png
-	sha256sums = 4493b2f54bb7b0d464d5908b177dc2360106e890df42d744f2b0970185ddb8ea
-	sha256sums = 29a22d04459716f161d90cf10845c782034f822ecab468b433e99f1732aaccba
+	source = https://github.com/benjamimgois/goverlay/releases/download/2.0/goverlay-2.0-x86_64.AppImage
+	sha256sums = 3d4f57be0a28f07a71a4117ba80c83c51d5bccc48bdda42d1e80c48cc62e19d6
 
 pkgname = goverlay-bin
 ---
