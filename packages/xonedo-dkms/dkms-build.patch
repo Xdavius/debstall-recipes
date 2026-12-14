@@ -1,0 +1,107 @@
+diff --git a/Kbuild b/Kbuild
+index 9a45c80..2e727d6 100644
+--- a/Kbuild
++++ b/Kbuild
+@@ -15,3 +15,5 @@ obj-m := xone_gip.o \
+ 	xone_gip_madcatz_strat.o \
+ 	xone_gip_madcatz_glam.o \
+ 	xone_gip_pdp_jaguar.o
++
++ccflags-y += -DDKMS_VERSION=\"$(shell cat $(src)/VERSION)\"
+diff --git a/bus/bus.c b/bus/bus.c
+index 8baa71e..023ae93 100644
+--- a/bus/bus.c
++++ b/bus/bus.c
+@@ -349,5 +349,5 @@ module_exit(gip_bus_exit);
+ 
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/dkms.conf b/dkms.conf
+index fce53da..c0acb60 100644
+--- a/dkms.conf
++++ b/dkms.conf
+@@ -17,3 +17,4 @@ DEST_MODULE_LOCATION[5]="/kernel/drivers/input/joystick"
+ DEST_MODULE_LOCATION[6]="/kernel/drivers/input/joystick"
+ DEST_MODULE_LOCATION[7]="/kernel/drivers/input/joystick"
+ AUTOINSTALL="yes"
++MAKE[0]="make -C ${kernel_source_dir} M=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build"
+diff --git a/driver/chatpad.c b/driver/chatpad.c
+index 9a7e72f..5cc7a62 100644
+--- a/driver/chatpad.c
++++ b/driver/chatpad.c
+@@ -200,5 +200,5 @@ module_gip_driver(gip_chatpad_driver);
+ MODULE_ALIAS("gip:Windows.Xbox.Input.Chatpad");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP chatpad driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/driver/gamepad.c b/driver/gamepad.c
+index dec6856..39ffb83 100644
+--- a/driver/gamepad.c
++++ b/driver/gamepad.c
+@@ -559,5 +559,5 @@ module_gip_driver(gip_gamepad_driver);
+ MODULE_ALIAS("gip:Windows.Xbox.Input.Gamepad");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP gamepad driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/driver/headset.c b/driver/headset.c
+index 44e7572..b57669c 100644
+--- a/driver/headset.c
++++ b/driver/headset.c
+@@ -598,5 +598,5 @@ module_gip_driver(gip_headset_driver);
+ MODULE_ALIAS("gip:Windows.Xbox.Input.Headset");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP headset driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/driver/madcatz_glam.c b/driver/madcatz_glam.c
+index 50d067c..6a7e1a0 100644
+--- a/driver/madcatz_glam.c
++++ b/driver/madcatz_glam.c
+@@ -202,5 +202,5 @@ module_gip_driver(gip_glam_driver);
+ MODULE_ALIAS("gip:MadCatz.Xbox.Drums.Glam");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP Mad Catz Drum Kit driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/driver/madcatz_strat.c b/driver/madcatz_strat.c
+index 445dd19..0ae9df6 100644
+--- a/driver/madcatz_strat.c
++++ b/driver/madcatz_strat.c
+@@ -199,5 +199,5 @@ module_gip_driver(gip_strat_driver);
+ MODULE_ALIAS("gip:MadCatz.Xbox.Guitar.Stratocaster");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone GIP Mad Catz Stratocaster driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/driver/pdp_jaguar.c b/driver/pdp_jaguar.c
+index b98caf5..0385fd4 100644
+--- a/driver/pdp_jaguar.c
++++ b/driver/pdp_jaguar.c
+@@ -202,5 +202,5 @@ MODULE_ALIAS("gip:PDP.Xbox.Guitar.Jaguar");
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_AUTHOR("Scott K Logan <logans@cottsay.net>");
+ MODULE_DESCRIPTION("xone GIP PDP Jaguar driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");
+diff --git a/transport/dongle.c b/transport/dongle.c
+index fb5494b..7c9b620 100644
+--- a/transport/dongle.c
++++ b/transport/dongle.c
+@@ -1583,5 +1583,5 @@ module_usb_driver(xone_dongle_driver);
+ MODULE_DEVICE_TABLE(usb, xone_dongle_id_table);
+ MODULE_AUTHOR("Severin von Wnuck-Lipinski <severinvonw@outlook.de>");
+ MODULE_DESCRIPTION("xone dongle driver");
+-MODULE_VERSION("#VERSION#");
++MODULE_VERSION(DKMS_VERSION);
+ MODULE_LICENSE("GPL");

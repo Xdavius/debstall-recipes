@@ -437,10 +437,12 @@ function srcinfo.match_pkg() {
 }
 
 function srcinfo.pkg_list() {
-  local origname outlist inlist pkgnames
+  local origname outlist inlist pkgnames recipe
   mapfile -t inlist < <(ls -1 packages)
   for i in "${inlist[@]}"; do
-    if awk 'BEGIN { found = 0 } /^pkgbase=/ { found = 1; exit } END { exit !found }' "packages/${i}/${i}.pacscript"; then
+    recipe="packages/${i}/${i}.pacscript"
+    [[ -f $recipe ]] || continue
+    if awk 'BEGIN { found = 0 } /^pkgbase=/ { found = 1; exit } END { exit !found }' "$recipe"; then
       mapfile -t pkgnames < <(srcinfo.match_pkg packages/"${i}"/.SRCINFO pkgname)
       outlist+=("${i}:pkgbase")
       for j in "${pkgnames[@]}"; do

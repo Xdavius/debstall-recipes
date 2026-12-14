@@ -22,6 +22,10 @@ package_makedebpkg() {
         'unzip' 'wget' 'zstd'
     )
     make -C client/apps/makedebpkg install DESTDIR="$pkgdir"
+    if [[ -f $pkgdir/etc/makedebpkg.conf ]] &&
+        ! grep -qsFx /etc/makedebpkg.conf "$pkgdir/DEBIAN/conffiles"; then
+        printf '%s\n' /etc/makedebpkg.conf >> "$pkgdir/DEBIAN/conffiles"
+    fi
 }
 
 package_debstall() {
