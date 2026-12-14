@@ -9,8 +9,6 @@ arch=("amd64" "i386")
 compatible=("debian:trixie")
 
 debian_source="mesa_${pkgver}-1.dsc"
-debian_version="${pkgver}-1~bpo13+1~debstall${pkgrel}"
-debian_source_package="mesa"
 debian_backports=true
 clean_build_on_disk=true
 debian_source_patches=("trixie-toolchain.patch")

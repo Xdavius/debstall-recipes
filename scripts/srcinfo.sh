@@ -235,12 +235,27 @@ function srcinfo.write_package() {
 
 function srcinfo.gen() {
   local pkg
-  srcinfo.write_global "${1}"
+  srcinfo.write_global "${1}" || return 1
   for pkg in "${pkgname[@]}"; do
     printf '\n%s = %s\n' 'pkgname' "${pkg}"
-    ((${#pkgname[@]} > 1)) && srcinfo.write_package "${pkg}"
+    if (("${#pkgname[@]}" > 1)); then
+      srcinfo.write_package "${pkg}" || return 1
+    fi
   done
 }
+
+function srcinfo.write_one() (
+  local recipe="$1" directory temporary
+  directory="$(dirname -- "$recipe")" || return 1
+  temporary="$(mktemp "$directory/.SRCINFO.XXXXXXXX")" || return 1
+  trap 'rm -f -- "$temporary"' EXIT
+  if grep -Eq '^[[:blank:]]*debian_source=' "$recipe"; then
+    "${MAKEDEBPKG:-makedebpkg}" --srcinfo "$recipe" > "$temporary" || return 1
+  else
+    srcinfo.gen "$recipe" > "$temporary" || return 1
+  fi
+  chmod 644 "$temporary" && mv -fT -- "$temporary" "$directory/.SRCINFO"
+)
 
 function srcinfo.write_out() {
   (($# <= 0)) && srcinfo.die "You failed to specify a pacscript"
@@ -248,11 +263,17 @@ function srcinfo.write_out() {
   trap "$(shopt -p extglob)" RETURN
   shopt -s extglob
   srcinfo.vars
-  for i in "${@}"; do
-    [[ -f ${i} && -w ${i} ]] || srcinfo.die "Not a file: ${i}"
-    srcinfo.gen "${i}" > "${i%/*.pacscript}"/.SRCINFO &
+  local recipe pid failed=0
+  local -a pids=()
+  for recipe in "$@"; do
+    [[ -f $recipe && -w $recipe ]] || srcinfo.die "Not a file: $recipe"
+    srcinfo.write_one "$recipe" &
+    pids+=("$!")
   done
-  wait
+  for pid in "${pids[@]}"; do
+    wait "$pid" || failed=1
+  done
+  return "$failed"
 }
 
 # @description Split a key value pair into an associated array.

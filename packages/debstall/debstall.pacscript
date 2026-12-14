@@ -1,6 +1,6 @@
 pkgbase=debstall
 pkgname=('makedebpkg' 'debstall')
-pkgver=7.4.0
+pkgver=7.4.1
 pkgrel=1
 pkgdesc='Debian package builder and management frontend'
 url='https://github.com/Xdavius/debstall'
