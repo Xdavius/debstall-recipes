@@ -1,5 +1,4 @@
 brave-repo
-cardpeek
 debstall:pkgbase
 debstall:makedebpkg
 debstall:debstall
@@ -7,7 +6,6 @@ goverlay-bin
 libstrangle
 mangohud
 mesa
-meson
 modprobed-db
 nvidia-repo
 rust-bin:pkgbase
