@@ -7,5 +7,7 @@ pkgbase = mesa
 	pacdeps = libdrm/libdrm-backport.pacscript
 	compatible = debian:trixie
 	repology = project: mesa
+	debian_version = 26.3.1-1~bpo13+1~debstall2
+	debian_source_package = mesa
 
 pkgname = mesa
