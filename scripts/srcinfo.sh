@@ -491,6 +491,7 @@ function srcinfo.list_build() {
       done < "${i}"
     done
   } > "${FILE}"
+  bash "${BASH_SOURCE[0]%/*}/candidate-index.sh"
 }
 
 function srcinfo.list_search() {

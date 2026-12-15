@@ -1,5 +1,6 @@
 brave-repo
 debian-backports-repo
+debian-fastforward-repo
 debstall:pkgbase
 debstall:makedebpkg
 debstall:debstall

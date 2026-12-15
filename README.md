@@ -88,3 +88,20 @@ les droits `contents: write` et `pull-requests: write` et utilise le
 `GITHUB_TOKEN` fourni par GitHub ; aucun secret personnel n’est nécessaire.
 Voir la [documentation de create-pull-request](https://github.com/peter-evans/create-pull-request#workflow-permissions).
 La CI ne fusionne aucune PR automatiquement.
+
+## Package discovery index
+
+Run `bash scripts/candidate-index.sh` to publish `candidates.index` and
+`recipe-files.index`. Rebuilding `srclist` also refreshes these files.
+The generator reads `.SRCINFO` and validates declarative `.debscript` files
+with the Bash reader from `makedebpkg`. Set `MAKEDEBPKG_LIB` to its library
+directory when it is outside the sibling `client` checkout or the standard
+installation path.
+
+The discovery records use `|` separators. Their fields are recipe name,
+kind, source, source suite, target suite, architectures, version, description,
+recipe filename, clean-build flag, Backports flag and binary outputs.
+Architectures use commas and binary outputs use semicolons. An output can
+append `~architectures` to override the recipe architectures. File records
+contain the recipe name and a relative tracked path. Discovery reads these
+records without executing pacscript code.

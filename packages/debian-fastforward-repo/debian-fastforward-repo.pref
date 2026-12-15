@@ -1,0 +1,15 @@
+Package: *
+Pin: release n=trixie-fastforward
+Pin-Priority: 100
+
+Package: *
+Pin: release n=trixie-fastforward-security
+Pin-Priority: 100
+
+Package: *
+Pin: release n=trixie-fastforward-updates
+Pin-Priority: 100
+
+Package: *
+Pin: release n=trixie-fastforward-backports
+Pin-Priority: 100

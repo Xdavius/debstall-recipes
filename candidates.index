@@ -1,0 +1,15 @@
+brave-repo|repository|||debian:bookworm,debian:trixie|amd64,arm64|1.0-debstall1|Official Brave Browser stable APT repository|brave-repo.pacscript|false|false|brave-repo~
+debian-backports-repo|repository|||debian:trixie|all|1.0-debstall1|Official Debian 13 Backports APT repository|debian-backports-repo.pacscript|false|false|debian-backports-repo~
+debian-fastforward-repo|repository|||debian:trixie|all|1.0-debstall1|Fast Forward APT repositories for Debian 13 with priority 100|debian-fastforward-repo.pacscript|false|false|debian-fastforward-repo~
+debstall|recipe|||debian:trixie|all|7.4.1-pacstall1|Debian package builder and management frontend|debstall.pacscript|true|false|makedebpkg~;debstall~
+goverlay-bin|recipe||||amd64|2.0-pacstall1|Graphical UI to help manage Linux overlays|goverlay-bin.pacscript|true|false|goverlay~
+it87-dkms|recipe|it87-dkms|git|all||||it87-dkms.debscript|true|false|it87-dkms
+libstrangle|recipe|||debian:trixie|amd64,i386|0.1.1-pacstall3|Simple FPS Limiter|libstrangle.pacscript|true|false|libstrangle~
+mangohud|recipe|||debian:trixie|amd64,i386|0.8.4-pacstall1|Vulkan/OpenGL overlay for monitoring FPS, temperatures and GPU load|mangohud.pacscript|true|false|mangohud~
+mesa|recipe|mesa|sid|trixie|amd64,i386|||mesa.debscript|true|true|libegl-mesa0;libgbm1;libgl1-mesa-dri;libglx-mesa0;mesa-libgallium;mesa-opencl-icd;mesa-va-drivers;mesa-vdpau-drivers;mesa-vulkan-drivers
+modprobed-db|recipe||||all|2.46-pacstall2|Keeps track of EVERY kernel module ever used - useful for make localmodconfig|modprobed-db.pacscript|true|false|modprobed-db~
+nvidia-repo|recipe|||debian:bookworm,debian:trixie|amd64|1.1-pacstall5|NVIDIA DRIVERS and CUDA APT repository|nvidia-repo.pacscript|false|false|nvidia-repo~
+rust-bin|recipe|||debian:trixie|amd64,i386|1.93.1-pacstall2|Native Rust toolchain from verified upstream binary components|rust-bin.pacscript|true|false|rustc~;cargo~;rustfmt~;rust-clippy~;rust-src~all;libstd-rust-dev~
+vscodium-repo|repository|||debian:bookworm,debian:trixie|amd64,arm64,armhf|1.0-debstall1|VSCodium APT repository|vscodium-repo.pacscript|false|false|vscodium-repo~
+xboxctl|recipe|xboxctl|git|trixie|amd64|0.9.2-debstall1|Inspect and update Xbox controller firmware|xboxctl.debscript|true|true|xboxctl
+xonedo-dkms|recipe|xonedo-dkms|git|all||||xonedo-dkms.debscript|true|false|xonedo-dkms
