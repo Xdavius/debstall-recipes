@@ -29,6 +29,8 @@ makedepends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "
 depends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
 pacbuilddeps = ["<chemin relatif vers une recette .pacscript>"]
 pacdeps = ["<chemin relatif vers une recette .pacscript>"]
+build_recipes = ["<chemin relatif vers une recette .debscript nécessaire à la construction>"]
+runtime_recipes = ["<chemin relatif vers une recette .debscript nécessaire au paquet installé>"]
 provides = ["<paquet virtuel>", "<paquet virtuel>=<version>"]
 conflicts = ["<paquet>", "<paquet><<version>"]
 breaks = ["<paquet>", "<paquet><<version>"]
