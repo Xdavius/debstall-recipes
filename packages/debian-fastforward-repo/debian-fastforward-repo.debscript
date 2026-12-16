@@ -1,0 +1,17 @@
+pkgname = "debian-fastforward-repo"
+pkgver = "1.0"
+pkgdesc = "Fast Forward APT repositories for Debian 13 with priority 100"
+maintainer = ["Xdavius <66792063+Xdavius@users.noreply.github.com>"]
+source = "repository"
+type = "repository"
+target = "trixie"
+arch = ["all"]
+url = "https://fastforward.debian.net/"
+
+[repository]
+uri = "https://deb.fastforward.debian.net/debian-fastforward/"
+suites = ["trixie-fastforward", "trixie-fastforward-security", "trixie-fastforward-updates", "trixie-fastforward-backports"]
+components = ["main", "contrib", "non-free", "non-free-firmware"]
+key = "fastforward-archive-keyring.gpg"
+key_sha256 = "e43b2bb5ecc6f2593c73cb6058bca6fae4fb473162303ed2a8c26faf1d1c6773"
+pin_priority = 100

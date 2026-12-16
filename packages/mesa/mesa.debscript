@@ -6,12 +6,12 @@ debian_backports = true
 clean_build_on_disk = true
 arch = ["amd64", "i386"]
 
-pacbuilddeps = [
-  "venus-protocol/venus-protocol-backport.pacscript",
-  "wayland-protocols/wayland-protocols-backport.pacscript",
+extramakedepends = [
+  "venus-protocol/venus-protocol-backport.debscript",
+  "wayland-protocols/wayland-protocols-backport.debscript",
 ]
-pacdeps = [
-  "libdrm/libdrm-backport.pacscript",
+extradepends = [
+  "libdrm/libdrm-backport.debscript",
 ]
 
 patches = ["trixie-toolchain.patch"]

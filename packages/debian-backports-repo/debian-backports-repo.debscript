@@ -1,0 +1,17 @@
+pkgname = "debian-backports-repo"
+pkgver = "1.0"
+pkgdesc = "Official Debian 13 Backports APT repository"
+maintainer = ["Xdavius <66792063+Xdavius@users.noreply.github.com>"]
+source = "repository"
+type = "repository"
+target = "trixie"
+arch = ["all"]
+url = "https://backports.debian.org/"
+
+[repository]
+uri = "https://deb.debian.org/debian/"
+suites = ["trixie-backports"]
+components = ["main"]
+key = "archive-key-13.asc"
+key_sha256 = "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+pin_priority = 100

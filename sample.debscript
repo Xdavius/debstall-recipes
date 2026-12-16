@@ -7,7 +7,7 @@ url = ["https://<site du projet>"]
 license = ["<identifiant de licence>", "custom:<nom de licence>"]
 maintainer = ["<nom> <adresse@example.org>"]
 repology = ["project: <nom du projet>"]
-source = ["<nom du paquet source Debian>", "<chemin vers un .dsc>", "https://<URL du .dsc>", "https://<URL du dépôt Git>"]
+source = ["<nom du paquet source Debian>", "<chemin vers un .dsc>", "https://<URL du .dsc>", "https://<URL du dépôt Git>", "repository"]
 from = ["<suite Debian>", "git"]
 branch = ["<nom de branche Git>"]
 tag = ["<tag Git>"]
@@ -15,7 +15,7 @@ release = ["<commit Git de release>", "<numéro de release>", "latest"]
 sha256 = ["<empreinte SHA-256 des sources>", "skip"]
 target = ["<suite Debian>", "all"]
 arch = ["amd64", "i386", "any", "all"]
-type = ["dkms"]
+type = ["dkms", "repository"]
 buildsystem = ["auto", "cargo", "makefile", "<autre système de construction à implémenter>"]
 sourcedir = [".", "<dossier relatif dans les sources>"]
 dkms_name = ["<nom du module ou groupe DKMS>"]
@@ -27,10 +27,8 @@ debian_backports = [true, false]
 clean_build_on_disk = [true, false]
 makedepends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
 depends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
-pacbuilddeps = ["<chemin relatif vers une recette .pacscript>"]
-pacdeps = ["<chemin relatif vers une recette .pacscript>"]
-build_recipes = ["<chemin relatif vers une recette .debscript nécessaire à la construction>"]
-runtime_recipes = ["<chemin relatif vers une recette .debscript nécessaire au paquet installé>"]
+extramakedepends = ["<chemin relatif vers une recette .debscript ou .pacscript nécessaire à la construction>"]
+extradepends = ["<chemin relatif vers une recette .debscript ou .pacscript nécessaire au paquet installé>"]
 provides = ["<paquet virtuel>", "<paquet virtuel>=<version>"]
 conflicts = ["<paquet>", "<paquet><<version>"]
 breaks = ["<paquet>", "<paquet><<version>"]
@@ -41,8 +39,47 @@ enhances = ["<paquet>"]
 patches = ["<chemin relatif vers un patch>"]
 backup = ["<chemin de fichier de configuration dans le paquet, sans slash initial>"]
 
+[overrides]
+prepare = ["<commande de préparation avant la configuration>"]
+configure = ["<argument ajouté à la configuration standard>"]
+build = ["<argument ajouté à la compilation standard>"]
+test = ["<argument ajouté à l’exécution standard des tests>"]
+install = ["<argument ajouté à l’installation standard dans le dossier de préparation du paquet>"]
+
+[scripts]
+preinst = "<chemin relatif vers le script preinst>"
+postinst = "<chemin relatif vers le script postinst>"
+prerm = "<chemin relatif vers le script prerm>"
+postrm = "<chemin relatif vers le script postrm>"
+
+[systemd]
+enable = false
+start = false
+
+[repository]
+uri = ["https://<URL du dépôt APT>/"]
+targets = ["bookworm", "trixie", "<suite Debian cible>"]
+suites = ["stable", "trixie-backports", "./", "<suite du dépôt>"]
+components = ["main", "contrib", "non-free", "non-free-firmware"]
+architectures = ["amd64", "i386", "arm64", "armhf"]
+key = ["<chemin relatif vers une clé .gpg ou .asc>"]
+key_sha256 = ["<empreinte SHA-256 de la clé>"]
+pin_priority = [100, "<priorité APT entre 1 et 1000>"]
+packages = ["<paquet>: <description proposée par Debstall>"]
+
+[repository.variants."<suite Debian cible>"]
+uri = ["https://<URL du dépôt pour cette cible>/"]
+key = ["<chemin relatif vers la clé propre à cette cible>"]
+key_sha256 = ["<empreinte SHA-256 de cette clé>"]
+
 [package."<nom du paquet>"]
 pkgdesc = ["<description propre au paquet>"]
 sourcedir = ["<dossier relatif dans les sources>"]
 depends = ["<dépendance propre au paquet>"]
 backup = ["<fichier de configuration propre au paquet>"]
+
+[package."<nom du paquet>".scripts]
+preinst = "<chemin relatif vers le script preinst propre au paquet>"
+postinst = "<chemin relatif vers le script postinst propre au paquet>"
+prerm = "<chemin relatif vers le script prerm propre au paquet>"
+postrm = "<chemin relatif vers le script postrm propre au paquet>"
