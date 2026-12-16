@@ -1,6 +1,7 @@
 pkgbase = ["<racine d'une recette scindée>"]
 pkgname = ["<nom du paquet binaire>", "<autre paquet binaire>"]
 pkgver = ["<version amont>"]
+epoch = [0, 1, "<entier positif ou nul>"]
 pkgrel = ["<révision de la recette>"]
 pkgdesc = ["<description courte>", "<description courte>\n<description longue>"]
 url = ["https://<site du projet>"]

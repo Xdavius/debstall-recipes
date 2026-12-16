@@ -1,14 +1,7 @@
-brave-repo
-debian-backports-repo
-debian-fastforward-repo
-debstall:pkgbase
-debstall:makedebpkg
-debstall:debstall
 goverlay-bin
 libstrangle
 mangohud
 modprobed-db
-nvidia-repo
 rust-bin:pkgbase
 rust-bin:rustfmt
 rust-bin:rust-src
@@ -16,4 +9,3 @@ rust-bin:rust-clippy
 rust-bin:cargo
 rust-bin:rustc
 rust-bin:libstd-rust-dev
-vscodium-repo

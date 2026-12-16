@@ -26,8 +26,13 @@ Debstall compile les recettes dans un chroot propre par défaut. Ne déclarez
 Les fichiers annexes (patches, scripts, descripteurs `.dsc`) à copier dans le
 chroot sont listés dans `.debstall-files`, un chemin relatif par ligne.
 
-Chaque recette vit dans `packages/<nom>/<nom>.pacscript` avec ses fichiers
-auxiliaires et son `.SRCINFO`. Depuis la racine du dépôt, après une modification :
+Une recette convertie vit dans `packages/<nom>/<nom>.debscript`, avec ses fichiers
+auxiliaires déclarés dans la recette. Ne pas conserver une copie `.pacscript`
+ni son ancien `.SRCINFO` pour le même nom. Le modèle `sample.debscript` et le
+guide `client/apps/makedebpkg-rs/DEBSCRIPT.md` du projet décrivent ce format.
+
+Les recettes non encore converties restent en `.pacscript`, avec leur `.SRCINFO`.
+Pour ces recettes historiques, depuis la racine du dépôt :
 
 ```sh
 ./scripts/srcinfo.sh write packages/<nom>/<nom>.pacscript
@@ -35,6 +40,8 @@ auxiliaires et son `.SRCINFO`. Depuis la racine du dépôt, après une modificat
 ```
 
 Ajoutez à la révision les changements de `.SRCINFO`, `packagelist` et `srclist`.
+Ces deux listes historiques ne couvrent que les pacscripts restants ;
+`candidates.index` et `recipe-files.index` couvrent les deux formats.
 Les anciens fichiers conservés dans `archive/` sont hors de l’index Pacstall.
 Voir le [modèle de dépôt Pacstall](https://github.com/pacstall/pacstall-programs).
 
@@ -93,10 +100,12 @@ La CI ne fusionne aucune PR automatiquement.
 
 Run `bash scripts/candidate-index.sh` to publish `candidates.index` and
 `recipe-files.index`. Rebuilding `srclist` also refreshes these files.
-The generator reads `.SRCINFO` and validates declarative `.debscript` files
-with the Bash reader from `makedebpkg`. Set `MAKEDEBPKG_LIB` to its library
-directory when it is outside the sibling `client` checkout or the standard
-installation path.
+The generator reads `.SRCINFO` for the remaining pacscripts and obtains debscript
+metadata from `makedebpkg-rs --candidate-row`, without executing recipe code.
+Set `MAKEDEBPKG_RS` to the engine executable when needed. Otherwise it searches
+PATH, then the release/debug binaries in the sibling `client` checkout.
+The generator fails if a debscript cannot be read; it never falls back to a
+removed pacscript. File manifests exclude deleted paths and retain local inputs.
 
 The discovery records use `|` separators. Their fields are recipe name,
 kind, source, source suite, target suite, architectures, version, description,
