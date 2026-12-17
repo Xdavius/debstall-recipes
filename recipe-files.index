@@ -20,10 +20,8 @@ libstrangle|fix-compilation-gcc13.patch
 libstrangle|glibc-dlsym.patch
 libstrangle|libstrangle.pacscript
 makedebpkg-rs|makedebpkg-rs.debscript
-mangohud|.SRCINFO
-mangohud|.debstall-files
 mangohud|README.md
-mangohud|mangohud.pacscript
+mangohud|mangohud.debscript
 mesa|libdrm/libdrm-backport.debscript
 mesa|libdrm/libdrm_2.4.134-3.dsc
 mesa|libdrm/trixie-version.patch

@@ -1,6 +1,5 @@
 goverlay-bin
 libstrangle
-mangohud
 modprobed-db
 rust-bin:pkgbase
 rust-bin:rustfmt

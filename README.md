@@ -3,8 +3,8 @@
 Recettes personnelles pour Debian. Certaines nécessitent des bibliothèques
 multiarch ou des en-têtes de noyau. Vérifiez la compatibilité avec votre système
 avant de les installer. Pour libstrangle, l’architecture i386 doit déjà être activée sur un hôte amd64.
-MangoHud utilise une [recette unique](packages/mangohud/README.md) compilée
-nativement dans les chroots amd64/i386 ; i386 est proposée en option.
+MangoHud utilise une [recette debscript unique](packages/mangohud/README.md),
+compilée nativement dans les chroots amd64/i386 par le moteur Rust autonome.
 
 ## Ajouter le dépôt
 

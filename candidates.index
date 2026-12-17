@@ -6,7 +6,7 @@ goverlay-bin|recipe||||amd64|2.0-pacstall1|Graphical UI to help manage Linux ove
 it87-dkms|recipe|it87-dkms|git|all||||it87-dkms.debscript|true|false|it87-dkms
 libstrangle|recipe|||debian:trixie|amd64,i386|0.1.1-pacstall3|Simple FPS Limiter|libstrangle.pacscript|true|false|libstrangle~
 makedebpkg-rs|recipe|makedebpkg-rs|git|trixie|any|0.1.0-debscript1|Rust Debian package builder with the optional Pacstall component enabled|makedebpkg-rs.debscript|true|false|makedebpkg-rs
-mangohud|recipe|||debian:trixie|amd64,i386|0.8.4-pacstall1|Vulkan/OpenGL overlay for monitoring FPS, temperatures and GPU load|mangohud.pacscript|true|false|mangohud~
+mangohud|recipe|mangohud|git|trixie|amd64,i386|0.8.4-debscript1|Vulkan/OpenGL overlay for monitoring FPS, temperatures and GPU load|mangohud.debscript|true|false|mangohud
 mesa|recipe|mesa|sid|trixie|amd64,i386|||mesa.debscript|true|true|libegl-mesa0;libgbm1;libgl1-mesa-dri;libglx-mesa0;mesa-libgallium;mesa-opencl-icd;mesa-va-drivers;mesa-vdpau-drivers;mesa-vulkan-drivers
 modprobed-db|recipe||||all|2.46-pacstall2|Keeps track of EVERY kernel module ever used - useful for make localmodconfig|modprobed-db.pacscript|true|false|modprobed-db~
 nvidia-repo|repository|repository||debian:bookworm,debian:trixie|amd64|1.1-debscript5|NVIDIA DRIVERS and CUDA APT repository|nvidia-repo.debscript|true|false|nvidia-repo

@@ -65,4 +65,4 @@ pkgname = rust-src
 
 pkgname = libstd-rust-dev
 	pkgdesc = Rust standard library for the native architecture
-	coinstallable = true
+	custom_fields = Multi-Arch: same

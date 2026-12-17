@@ -127,6 +127,6 @@ package_rust-src() {
 
 package_libstd-rust-dev() {
   pkgdesc="Rust standard library for the native architecture"
-  coinstallable=true
+  custom_fields=("Multi-Arch: same")
   _rust_package rust-std rust-std
 }

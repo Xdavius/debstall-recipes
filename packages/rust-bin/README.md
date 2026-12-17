@@ -26,7 +26,7 @@ le même hôte : les exécutables `/usr/bin/rustc`, `/usr/bin/cargo`, etc. ne
 sont pas coinstallables entre architectures. Cela ne change pas la capacité
 à construire nativement dans un chroot i386, notamment pour d'autres recettes.
 `rust-src` est indépendant de l'architecture ; la libstd utilise les chemins
-Rust de sa cible native et `coinstallable=true` pour la libstd seule.
+Rust de sa cible native et `custom_fields=("Multi-Arch: same")` pour la libstd seule.
 
 Depuis le clone client, exporter les paquets pour une architecture :
 

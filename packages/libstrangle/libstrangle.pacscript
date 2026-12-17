@@ -11,7 +11,7 @@ pkgver=0.1.1
 pkgrel=3
 arch=("amd64" "i386")
 compatible=("debian:trixie")
-coinstallable=true
+custom_fields=("Multi-Arch: same")
 
 autodepends=true
 makedepends=("libx11-dev" "libgl-dev")
