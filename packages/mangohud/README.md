@@ -3,7 +3,7 @@
 `mangohud.debscript` utilise le moteur Rust et le backend Meson natif de
 debhelper. La recette suit la release Git 0.8.4, dont les sources sont vérifiées
 par SHA-256, et produit `mangohud:amd64` et `mangohud:i386` à la version
-`0.8.4-debscript1`. L’ancienne copie pacscript et son `.SRCINFO` sont supprimés.
+`0.8.4-debscript2`. L’ancienne copie pacscript et son `.SRCINFO` sont supprimés.
 
 Depuis les clones locaux, avec le binaire Rust compilé :
 
@@ -32,6 +32,15 @@ du jeu lancé. Les mesures Nvidia conservent NVML et XNVCtrl.
 Les dépendances ELF sont calculées par `dh_shlibdeps` après le filtrage.
 Les bibliothèques chargées dynamiquement restent déclarées dans `depends`.
 
-Les outils annexes mangoapp, mangohudctl et mangoplot restent désactivés.
+Les outils mangoapp, mangohudctl et mangoplot sont activés. La construction de
+mangoapp ajoute `libglfw3-dev` et `libxrandr-dev`. Les dépendances ELF des outils
+sont calculées automatiquement. Un patch fait utiliser `/usr/bin/python3` à
+mangoplot, sans dépendre de l’alias non garanti `python`.
+`python3-matplotlib` et `python3-tk` sont recommandés pour le tracé et son interface
+graphique ; Matplotlib dépend lui-même de NumPy. Avec une installation sans
+les recommandations, installer ces deux paquets pour utiliser mangoplot.
+Ces outils restent dans la sortie native ; le filtrage du paquet étranger
+conserve ses bibliothèques et son manifeste Vulkan déclaré.
+
 L’intégration de ce moteur Rust aux menus du client Debstall reste un chantier
 distinct ; les commandes ci-dessus utilisent directement le moteur autonome.

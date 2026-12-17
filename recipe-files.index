@@ -22,6 +22,7 @@ libstrangle|libstrangle.pacscript
 makedebpkg-rs|makedebpkg-rs.debscript
 mangohud|README.md
 mangohud|mangohud.debscript
+mangohud|mangoplot-python3.patch
 mesa|libdrm/libdrm-backport.debscript
 mesa|libdrm/libdrm_2.4.134-3.dsc
 mesa|libdrm/trixie-version.patch
