@@ -8,13 +8,13 @@ maintainer = ["Xdavius <Xdavius@users.noreply.github.com>"]
 source = "https://github.com/Xdavius/debstall.git"
 from = "git"
 branch = "makedebpkg-rs"
-sha256 = "b889490e51ddce83815ae3902ef23ee476e6fca7095228c9281c0cbe23eaf7b8"
+sha256 = "8214ffafebb316669e89fb3b569b46b7d1928e5a3ebe9287b403350aa6a16671"
 target = "trixie"
 arch = ["any"]
 buildsystem = "cargo"
 sourcedir = "apps/makedebpkg-rs"
 makedepends = ["gcc"]
-depends = ["ca-certificates", "curl", "debian-archive-keyring", "git", "mmdebstrap", "uidmap", "util-linux"]
+depends = ["arch-test", "ca-certificates", "curl", "debian-archive-keyring", "git", "mmdebstrap", "uidmap", "util-linux"]
 
 [overrides]
 build = ["--no-default-features", "--features", "pacstall"]
