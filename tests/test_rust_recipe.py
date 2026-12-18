@@ -39,7 +39,7 @@ for pacname in rustc cargo rustfmt rust-clippy rust-src libstd-rust-dev; do
  (
    mkdir -p "$pkgdir"
    "package_$pacname"
-   declare -p autodepends depends coinstallable 2>/dev/null > "$srcdir/$pacname.env" || :
+   declare -p autodepends depends coinstallable custom_fields 2>/dev/null > "$srcdir/$pacname.env" || :
  )
 done
 '''
@@ -57,7 +57,10 @@ done
                     self.assertIn('=1.93.1-pacstall2',metadata)
                     self.assertIn('autodepends="true"',metadata)
                     self.assertNotIn('coinstallable=',metadata)
-                self.assertIn('coinstallable="true"',(root/'libstd-rust-dev.env').read_text())
+                    self.assertNotIn('Multi-Arch: same',metadata)
+                libstd_metadata=(root/'libstd-rust-dev.env').read_text()
+                self.assertIn('Multi-Arch: same',libstd_metadata)
+                self.assertNotIn('coinstallable=',libstd_metadata)
                 self.assertIn('autodepends="false"',(root/'rust-src.env').read_text())
                 owners={}
                 for package in out.iterdir():

@@ -3,13 +3,13 @@
 `mangohud.debscript` utilise le moteur Rust et le backend Meson natif de
 debhelper. La recette suit la release Git 0.8.4, dont les sources sont vérifiées
 par SHA-256, et produit `mangohud:amd64` et `mangohud:i386` à la version
-`0.8.4-debscript2`. L’ancienne copie pacscript et son `.SRCINFO` sont supprimés.
+`0.8.4-makedebpkg2`. L’ancienne copie pacscript et son `.SRCINFO` sont supprimés.
 
 Depuis les clones locaux, avec le binaire Rust compilé :
 
 ```sh
-client/apps/makedebpkg-rs/target/debug/makedebpkg-rs --validate recipes/packages/mangohud/mangohud.debscript
-client/apps/makedebpkg-rs/target/debug/makedebpkg-rs --suite trixie --arch amd64 --arch i386 --output-dir /tmp/mangohud-debs recipes/packages/mangohud/mangohud.debscript
+client/apps/makedebpkg/target/debug/makedebpkg --validate recipes/packages/mangohud/mangohud.debscript
+client/apps/makedebpkg/target/debug/makedebpkg --suite trixie --arch amd64 --arch i386 --output-dir /tmp/mangohud-debs recipes/packages/mangohud/mangohud.debscript
 ```
 
 Chaque architecture utilise son chroot et ses dépendances natives. Debhelper

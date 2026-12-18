@@ -29,7 +29,7 @@ chroot sont listés dans `.debstall-files`, un chemin relatif par ligne.
 Une recette convertie vit dans `packages/<nom>/<nom>.debscript`, avec ses fichiers
 auxiliaires déclarés dans la recette. Ne pas conserver une copie `.pacscript`
 ni son ancien `.SRCINFO` pour le même nom. Le modèle `sample.debscript` et le
-guide `client/apps/makedebpkg-rs/DEBSCRIPT.md` du projet décrivent ce format.
+guide `client/apps/makedebpkg/DEBSCRIPT.md` du projet décrivent ce format.
 
 Les recettes non encore converties restent en `.pacscript`, avec leur `.SRCINFO`.
 Pour ces recettes historiques, depuis la racine du dépôt :
@@ -101,9 +101,10 @@ La CI ne fusionne aucune PR automatiquement.
 Run `bash scripts/candidate-index.sh` to publish `candidates.index` and
 `recipe-files.index`. Rebuilding `srclist` also refreshes these files.
 The generator reads `.SRCINFO` for the remaining pacscripts and obtains debscript
-metadata from `makedebpkg-rs --candidate-row`, without executing recipe code.
-Set `MAKEDEBPKG_RS` to the engine executable when needed. Otherwise it searches
-PATH, then the release/debug binaries in the sibling `client` checkout.
+metadata from `makedebpkg --candidate-row`, without executing recipe code.
+Set `MAKEDEBPKG` to the engine executable when needed. Otherwise it searches
+the release/debug binaries in the sibling `client` checkout, then PATH.
+The version field uses the common `makedebpkg` suffix.
 The generator fails if a debscript cannot be read; it never falls back to a
 removed pacscript. File manifests exclude deleted paths and retain local inputs.
 

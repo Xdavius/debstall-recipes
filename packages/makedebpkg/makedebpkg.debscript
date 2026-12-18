@@ -1,5 +1,4 @@
-pkgname = "makedebpkg-rs"
-pkgver = "0.1.0"
+pkgname = "makedebpkg"
 pkgrel = "1"
 pkgdesc = "Rust Debian package builder with the optional Pacstall component enabled"
 url = "https://github.com/Xdavius/debstall"
@@ -8,11 +7,10 @@ maintainer = ["Xdavius <Xdavius@users.noreply.github.com>"]
 source = "https://github.com/Xdavius/debstall.git"
 from = "git"
 branch = "makedebpkg-rs"
-sha256 = "ad48db0a1d0580f4389c39c1766ab5a409629cb085bab8bc8dad332c9c2b3b9e"
 target = "trixie"
 arch = ["any"]
 buildsystem = "cargo"
-sourcedir = "apps/makedebpkg-rs"
+sourcedir = "apps/makedebpkg"
 makedepends = ["gcc"]
 depends = ["arch-test", "ca-certificates", "curl", "debian-archive-keyring", "git", "mmdebstrap", "uidmap", "util-linux"]
 

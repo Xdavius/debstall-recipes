@@ -3,12 +3,12 @@
 # Publish declarative discovery data without executing pacscript code.
 set -euo pipefail
 root=$(cd -- "${BASH_SOURCE[0]%/*}/.." && pwd)
-engine=${MAKEDEBPKG_RS:-}
+engine=${MAKEDEBPKG:-${MAKEDEBPKG_RS:-}}
 if [[ -z $engine ]]; then
-    engine=$(command -v makedebpkg-rs || true)
-    for candidate in "$root/../client/apps/makedebpkg-rs/target/release/makedebpkg-rs" "$root/../client/apps/makedebpkg-rs/target/debug/makedebpkg-rs"; do
+    for candidate in "$root/../client/apps/makedebpkg/target/release/makedebpkg" "$root/../client/apps/makedebpkg/target/debug/makedebpkg"; do
         [[ -n $engine || ! -x $candidate ]] || engine=$candidate
     done
+    [[ -n $engine ]] || engine=$(command -v makedebpkg || true)
 fi
 work=$(mktemp -d "$root/.candidate-index.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
@@ -22,7 +22,7 @@ for directory in "$root"/packages/*; do
     fi
     if [[ $path == *.debscript ]]; then
         if [[ -z $engine ]]; then
-            printf 'Cannot index %s: set MAKEDEBPKG_RS to the Rust engine executable.\n' "$directory/$path" >&2
+            printf 'Cannot index %s: set MAKEDEBPKG to the Rust engine executable.\n' "$directory/$path" >&2
             exit 1
         fi
         row=$("$engine" --candidate-row "$directory/$path")
@@ -55,9 +55,9 @@ for directory in "$root"/packages/*; do
             END {
                 emit_output()
                 if (version == "" && native == "") exit
-                if(native != "") version=native
+                if(native != "") version=native "+makedebpkg" (release!="" ? release : "1")
                 else if(base ~ /-git$/) version=""
-                else version=(epoch!="" ? epoch ":" : "") version "-" (repository ? "debstall" : "pacstall") (release!="" ? release : "1")
+                else version=(epoch!="" ? epoch ":" : "") version "-makedebpkg" (release!="" ? release : "1")
                 print base "|" (repository ? "repository" : "recipe") "|" source "||" suite "|" arch "|" version "|" description "|" path "|" clean "|" backports "|" outputs
             }
         ' "$directory/.SRCINFO" >> "$work/candidates.index"
@@ -69,7 +69,7 @@ for directory in "$root"/packages/*; do
         relative=${file#packages/"$base"/}
         [[ $relative != *'|'* && $relative != *$'\n'* ]] || exit 1
         printf '%s|%s\n' "$base" "$relative" >> "$work/recipe-files.index"
-    done < <(git -C "$root" ls-files -z -- "packages/$base")
+    done < <({ git -C "$root" ls-files -z -- "packages/$base"; printf '%s\0' "packages/$base/$path"; } | LC_ALL=C sort -zu)
 done
 for name in candidates.index recipe-files.index; do
     [[ -f $work/$name ]] || touch "$work/$name"

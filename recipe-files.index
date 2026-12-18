@@ -19,7 +19,7 @@ libstrangle|check-dlsym.c
 libstrangle|fix-compilation-gcc13.patch
 libstrangle|glibc-dlsym.patch
 libstrangle|libstrangle.pacscript
-makedebpkg-rs|makedebpkg-rs.debscript
+makedebpkg|makedebpkg.debscript
 mangohud|README.md
 mangohud|mangohud.debscript
 mangohud|mangoplot-python3.patch
