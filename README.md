@@ -29,7 +29,7 @@ chroot sont listés dans `.debstall-files`, un chemin relatif par ligne.
 Une recette convertie vit dans `packages/<nom>/<nom>.debscript`, avec ses fichiers
 auxiliaires déclarés dans la recette. Ne pas conserver une copie `.pacscript`
 ni son ancien `.SRCINFO` pour le même nom. Le modèle `sample.debscript` et le
-guide `client/apps/makedebpkg/DEBSCRIPT.md` du projet décrivent ce format.
+guide `client/apps/makedebpkg/docs/DEBSCRIPT.md` du projet décrivent ce format.
 
 Les recettes non encore converties restent en `.pacscript`, avec leur `.SRCINFO`.
 Pour ces recettes historiques, depuis la racine du dépôt :
