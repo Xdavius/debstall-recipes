@@ -110,7 +110,9 @@ removed pacscript. File manifests exclude deleted paths and retain local inputs.
 
 The discovery records use `|` separators. Their fields are recipe name,
 kind, source, source suite, target suite, architectures, version, description,
-recipe filename, clean-build flag, Backports flag and binary outputs.
+recipe filename, clean-build flag, Backports flag and binary outputs. Debscript
+records append optional binary names, a flag for implicit native outputs, and
+named optional groups as semicolon-separated `group=package,package` entries.
 Architectures use commas and binary outputs use semicolons. An output can
 append `~architectures` to override the recipe architectures. File records
 contain the recipe name and a relative tracked path. Discovery reads these

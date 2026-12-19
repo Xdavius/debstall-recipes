@@ -1,5 +1,9 @@
-pkgbase = ["<racine d'une recette scindée>"]
-pkgname = ["<nom du paquet binaire>", "<autre paquet binaire>"]
+pkgname = "<nom de la recette ou du paquet source>"
+packages = ["<nom du paquet binaire principal>", "<autre paquet principal>"]
+package.optional."<groupe>" = ["<paquet binaire facultatif>", "<autre paquet facultatif>"]
+# Groupes usuels recommandés — dev, doc, tools, tests, examples, data, common.
+# Choisir un nom de fonctionnalité libre pour les autres groupes, par exemple video ou opencl.
+# Alternative : package.optional = ["<paquet binaire facultatif>"]
 pkgver = ["<version amont>"]
 epoch = [0, 1, "<entier positif ou nul>"]
 pkgrel = ["<révision de la recette>"]
@@ -32,8 +36,9 @@ clean_build_on_disk = [true, false]
 nproc_limit = ["<nombre fixe de tâches>", "-<nombre de tâches à retirer de nproc>", ":<diviseur du résultat de nproc>"]
 makedepends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
 depends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
-extramakedepends = ["<chemin relatif vers une recette .debscript ou .pacscript nécessaire à la construction>"]
-extradepends = ["<chemin relatif vers une recette .debscript ou .pacscript nécessaire au paquet installé>"]
+# Une référence extramakedepends sans suffixe inclut automatiquement le groupe dev si disponible.
+extramakedepends = ["<chemin relatif vers une recette .debscript ou .pacscript>", "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à la construction>", "<chemin relatif vers une recette>:package=<nom du binaire>"]
+extradepends = ["<chemin relatif vers une recette .debscript ou .pacscript>", "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à l’exécution>", "<chemin relatif vers une recette>:package=<nom du binaire>"]
 provides = ["<paquet virtuel>", "<paquet virtuel>=<version>"]
 conflicts = ["<paquet>", "<paquet><<version>"]
 breaks = ["<paquet>", "<paquet><<version>"]

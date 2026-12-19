@@ -24,16 +24,10 @@ mangohud|README.md
 mangohud|mangohud.debscript
 mangohud|mangoplot-python3.patch
 mesa|libdrm/libdrm-backport.debscript
-mesa|libdrm/libdrm_2.4.134-3.dsc
-mesa|libdrm/trixie-version.patch
 mesa|mesa.debscript
 mesa|trixie-toolchain.patch
-mesa|venus-protocol/trixie-version.patch
 mesa|venus-protocol/venus-protocol-backport.debscript
-mesa|venus-protocol/venus-protocol_1.1.3-1.dsc
-mesa|wayland-protocols/trixie-version.patch
 mesa|wayland-protocols/wayland-protocols-backport.debscript
-mesa|wayland-protocols/wayland-protocols_1.50-1.dsc
 modprobed-db|.SRCINFO
 modprobed-db|modprobed-db.pacscript
 nvidia-repo|.debstall-files
