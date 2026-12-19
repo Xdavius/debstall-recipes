@@ -1,0 +1,11 @@
+pkgname = "heroic-games-launcher"
+packages = ["heroic"]
+pkgdesc = "Open-source game launcher for GOG, Epic Games and Amazon Games"
+url = "https://heroicgameslauncher.com"
+license = ["GPL-3.0-only"]
+repology = ["project: heroic-games-launcher"]
+type = "deb"
+arch = ["amd64", "arm64"]
+source = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher.git"
+from = "git"
+release = "latest"

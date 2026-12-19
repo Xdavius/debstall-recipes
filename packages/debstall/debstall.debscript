@@ -1,6 +1,6 @@
 pkgname = "debstall"
 pkgver = "7.4.1"
-pkgrel = "1"
+pkgrel = "2"
 pkgdesc = "Command-line frontend for Debstall recipes and APT"
 url = "https://github.com/Xdavius/debstall"
 license = ["GPL-3.0-or-later"]
@@ -18,5 +18,5 @@ buildsystem = "makefile"
 [package.debstall]
 pkgdesc = "Command-line frontend for Debstall recipes and APT"
 sourcedir = "apps/debstall"
-depends = ["makedebpkg", "apt", "bash", "gettext", "python3-apt", "sudo"]
+depends = ["makedebpkg", "makedebpkg-pacscript", "apt", "bash", "gettext", "python3-apt", "sudo"]
 backup = ["usr/share/debstall/repo/debstallrepo", "usr/share/debstall/repo/update"]

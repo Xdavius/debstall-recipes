@@ -1,11 +1,13 @@
 brave-repo|repository|repository||debian:bookworm,debian:trixie|amd64,arm64|1.0-makedebpkg1|Official Brave Browser stable APT repository|brave-repo.debscript|true|false|brave-repo||false|
 debian-backports-repo|repository|repository||trixie|all|1.0-makedebpkg1|Official Debian 13 Backports APT repository|debian-backports-repo.debscript|true|false|debian-backports-repo||false|
 debian-fastforward-repo|repository|repository||trixie|all|1.0-makedebpkg1|Fast Forward APT repositories for Debian 13 with priority 100|debian-fastforward-repo.debscript|true|false|debian-fastforward-repo||false|
-debstall|recipe|debstall|git|trixie|all|7.4.1-makedebpkg1|Command-line frontend for Debstall recipes and APT|debstall.debscript|true|false|debstall||false|
+debstall|recipe|debstall|git|trixie|all|7.4.1-makedebpkg2|Command-line frontend for Debstall recipes and APT|debstall.debscript|true|false|debstall||false|
 goverlay-bin|recipe||||amd64|2.0-makedebpkg1|Graphical UI to help manage Linux overlays|goverlay-bin.pacscript|true|false|goverlay~
+heroic-games-launcher|recipe|heroic-games-launcher|git|all|amd64,arm64||Open-source game launcher for GOG, Epic Games and Amazon Games|heroic-games-launcher.debscript|true|false|heroic||false|
 it87-dkms|recipe|it87-dkms|git|all||||it87-dkms.debscript|true|false|it87-dkms||false|
 libstrangle|recipe|||debian:trixie|amd64,i386|0.1.1-makedebpkg3|Simple FPS Limiter|libstrangle.pacscript|true|false|libstrangle~
-makedebpkg|recipe|makedebpkg|git|trixie|any||Rust Debian package builder with the optional Pacstall component enabled|makedebpkg.debscript|true|false|makedebpkg||false|
+makedebpkg|recipe|makedebpkg|git|trixie|any||Rust Debian package builder|makedebpkg.debscript|true|false|makedebpkg||false|
+makedebpkg-pacscript|recipe|makedebpkg-pacscript|git|trixie|any||Pacscript recipe translator for makedebpkg|makedebpkg-pacscript.debscript|true|false|makedebpkg-pacscript||false|
 mangohud|recipe|mangohud|git|trixie|amd64,i386|0.8.4-makedebpkg2|Vulkan/OpenGL overlay for monitoring FPS, temperatures and GPU load|mangohud.debscript|true|false|mangohud||false|
 mesa|recipe|mesa|sid|trixie|amd64,i386|||mesa.debscript|true|true|libegl-mesa0;libgbm1;libgl1-mesa-dri;libglx-mesa0;mesa-libgallium;mesa-vulkan-drivers;libegl1-mesa-dev;libgbm-dev;libgl1-mesa-dev;libgles2-mesa-dev;mesa-common-dev;mesa-opencl-icd;mesa-drm-shim;mesa-va-drivers;mesa-vdpau-drivers|libegl1-mesa-dev;libgbm-dev;libgl1-mesa-dev;libgles2-mesa-dev;mesa-common-dev;mesa-opencl-icd;mesa-drm-shim;mesa-va-drivers;mesa-vdpau-drivers|false|dev=libegl1-mesa-dev,libgbm-dev,libgl1-mesa-dev,libgles2-mesa-dev,mesa-common-dev;opencl=mesa-opencl-icd;tests=mesa-drm-shim;video=mesa-va-drivers,mesa-vdpau-drivers
 modprobed-db|recipe||||all|2.46-makedebpkg2|Keeps track of EVERY kernel module ever used - useful for make localmodconfig|modprobed-db.pacscript|true|false|modprobed-db~

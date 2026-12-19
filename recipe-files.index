@@ -11,6 +11,7 @@ debian-fastforward-repo|fastforward-archive-keyring.gpg
 debstall|debstall.debscript
 goverlay-bin|.SRCINFO
 goverlay-bin|goverlay-bin.pacscript
+heroic-games-launcher|heroic-games-launcher.debscript
 it87-dkms|it87-dkms.debscript
 libstrangle|.SRCINFO
 libstrangle|.debstall-files
@@ -20,6 +21,7 @@ libstrangle|fix-compilation-gcc13.patch
 libstrangle|glibc-dlsym.patch
 libstrangle|libstrangle.pacscript
 makedebpkg|makedebpkg.debscript
+makedebpkg-pacscript|makedebpkg-pacscript.debscript
 mangohud|README.md
 mangohud|mangohud.debscript
 mangohud|mangoplot-python3.patch

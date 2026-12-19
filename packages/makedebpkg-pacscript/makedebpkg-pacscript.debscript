@@ -1,0 +1,21 @@
+pkgname = "makedebpkg-pacscript"
+pkgrel = "1"
+pkgdesc = "Pacscript recipe translator for makedebpkg"
+url = "https://github.com/Xdavius/debstall"
+license = ["GPL-3.0-or-later"]
+maintainer = ["Xdavius <Xdavius@users.noreply.github.com>"]
+source = "https://github.com/Xdavius/debstall.git"
+from = "git"
+branch = "makedebpkg-rs"
+target = "trixie"
+arch = ["any"]
+buildsystem = "makefile"
+sourcedir = "apps/makedebpkg"
+makedepends = ["cargo", "rustc", "rustfmt", "gcc", "pkgconf", "git", "curl", "ca-certificates"]
+depends = ["makedebpkg"]
+
+[overrides]
+prepare = ["cargo fetch --locked"]
+build = ["COMPONENT=pacscript", "CARGO_NET_OFFLINE=true"]
+test = ["COMPONENT=pacscript", "CARGO_NET_OFFLINE=true"]
+install = ["COMPONENT=pacscript", "CARGO_NET_OFFLINE=true"]

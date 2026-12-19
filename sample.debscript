@@ -12,24 +12,31 @@ url = ["https://<site du projet>"]
 license = ["<identifiant de licence>", "custom:<nom de licence>"]
 maintainer = ["<nom> <adresse@example.org>"]
 repology = ["project: <nom du projet>"]
-source = ["<nom du paquet source Debian>", "<chemin vers un .dsc>", "https://<URL du .dsc>", "https://<URL du dépôt Git>", "repository"]
+source = ["<nom du paquet source Debian>", "<chemin vers un .dsc>", "https://<URL du .dsc>", "https://<URL du dépôt Git>", "https://<URL d'un binaire, d'une archive, d'un .deb ou d'une AppImage>", "https://github.com/<propriétaire>/<dépôt>/releases/latest", "<fichier local>", "repository", "meta"]
+# Avec type = "binary", "deb" ou "appimage", from = "git" et release = "latest",
+# sélectionner les artefacts de release GitHub (ou utiliser l'URL /releases/latest).
 from = ["<suite Debian>", "git"]
 branch = ["<nom de branche Git>"]
 tag = ["<tag Git>"]
 release = ["<commit Git de release>", "<numéro de release>", "latest"]
+# Pour les artefacts de release, ce filtre facultatif accepte * dans le nom.
+filename = ["<nom du fichier>", "<motif du nom du fichier, par exemple outil-*-linux-*.tar.gz>"]
 sha256 = ["<empreinte SHA-256 des sources>", "skip"]
 target = ["<suite Debian>", "all"]
 arch = ["amd64", "i386", "any", "all"]
 coinstallable = [true, false]
 coinstallable_files = { amd64 = ["<chemin exact à conserver pour amd64>"], i386 = ["<chemin exact à conserver pour i386>"] }
-type = ["dkms", "repository"]
-buildsystem = ["auto", "cargo", "makefile", "cmake", "meson", "autoconf", "<autre système de construction à implémenter>"]
-sourcedir = [".", "<dossier relatif dans les sources>"]
+type = ["dkms", "repository", "binary", "deb", "appimage", "meta"]
+# Sans buildsystem, une source Git installe uniquement les fichiers déclarés.
+# Les types particuliers utilisent leur propre mode d'empaquetage.
+buildsystem = ["auto", "cargo", "makefile", "cmake", "meson", "autoconf"]
+# Pour une archive binary, auto sélectionne l'unique dossier englobant s'il existe.
+sourcedir = [".", "auto", "<dossier relatif dans les sources>"]
 dkms_name = ["<nom du module ou groupe DKMS>"]
 dkms_config = ["<chemin relatif vers dkms.conf dans les sources Git>"]
 dkms_sources = ["<fichier relatif dans les sources Git>", "<dossier relatif dans les sources Git>", "."]
-files = ["<fichier dans les sources Git>:/<chemin du fichier dans le paquet>"]
-folders = ["<dossier dans les sources Git>:/<dossier de destination dans le paquet>"]
+files = ["<fichier dans les sources Git ou l'artefact extrait>:/<chemin du fichier dans le paquet>"]
+folders = ["<dossier dans les sources Git ou l'artefact extrait>:/<dossier de destination dans le paquet>"]
 local_files = ["<fichier relatif au .debscript>:/<chemin du fichier dans le paquet>"]
 debian_backports = [true, false]
 clean_build_on_disk = [true, false]
@@ -48,6 +55,12 @@ suggests = ["<paquet>", "<paquet>>=<version>", "<paquet> | <alternative>"]
 enhances = ["<paquet>"]
 patches = ["<chemin relatif vers un patch>"]
 backup = ["<chemin de fichier de configuration dans le paquet, sans slash initial>"]
+
+# Pour binary, deb ou appimage, possibilité de remplacer source et sha256
+# pour une architecture précise. L'artefact HTTPS est toujours vérifié.
+[source_variants."<architecture Debian>"]
+source = "https://<URL de l'artefact pour cette architecture>"
+sha256 = "<empreinte SHA-256 du fichier>"
 
 [overrides]
 prepare = ["<commande de préparation avant la configuration>"]

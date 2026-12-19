@@ -1,6 +1,6 @@
 pkgname = "makedebpkg"
 pkgrel = "1"
-pkgdesc = "Rust Debian package builder with the optional Pacstall component enabled"
+pkgdesc = "Rust Debian package builder"
 url = "https://github.com/Xdavius/debstall"
 license = ["GPL-3.0-or-later"]
 maintainer = ["Xdavius <Xdavius@users.noreply.github.com>"]
@@ -16,6 +16,6 @@ depends = ["arch-test", "ca-certificates", "curl", "debian-archive-keyring", "gi
 
 [overrides]
 prepare = ["cargo fetch --locked"]
-build = ["CARGO_FEATURES=pacstall", "CARGO_NET_OFFLINE=true"]
-test = ["CARGO_FEATURES=pacstall", "CARGO_NET_OFFLINE=true"]
-install = ["CARGO_FEATURES=pacstall", "CARGO_NET_OFFLINE=true"]
+build = ["CARGO_NET_OFFLINE=true"]
+test = ["CARGO_NET_OFFLINE=true"]
+install = ["CARGO_NET_OFFLINE=true"]
