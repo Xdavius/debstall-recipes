@@ -1,51 +1,105 @@
 pkgname = "<nom de la recette ou du paquet source>"
 packages = ["<nom du paquet binaire principal>", "<autre paquet principal>"]
-package.optional."<groupe>" = ["<paquet binaire facultatif>", "<autre paquet facultatif>"]
+
 # Groupes usuels recommandés — dev, doc, tools, tests, examples, data, common.
 # Choisir un nom de fonctionnalité libre pour les autres groupes, par exemple video ou opencl.
 # Alternative : package.optional = ["<paquet binaire facultatif>"]
+package.optional."<groupe>" = ["<paquet binaire facultatif>", "<autre paquet facultatif>"]
+
 pkgver = ["<version amont>"]
 epoch = [0, 1, "<entier positif ou nul>"]
 pkgrel = ["<révision de la recette>"]
+
 pkgdesc = ["<description courte>", "<description courte>\n<description longue>"]
 url = ["https://<site du projet>"]
 license = ["<identifiant de licence>", "custom:<nom de licence>"]
 maintainer = ["<nom> <adresse@example.org>"]
 repology = ["project: <nom du projet>"]
-source = ["<nom du paquet source Debian>", "<chemin vers un .dsc>", "https://<URL du .dsc>", "https://<URL du dépôt Git>", "https://<URL d'un binaire, d'une archive, d'un .deb ou d'une AppImage>", "https://github.com/<propriétaire>/<dépôt>/releases/latest", "<fichier local>", "repository", "meta"]
+
 # Avec type = "binary", "deb" ou "appimage", from = "git" et release = "latest",
 # sélectionner les artefacts de release GitHub (ou utiliser l'URL /releases/latest).
+source = [
+    "<nom du paquet source Debian>",
+    "<chemin vers un .dsc>",
+    "https://<URL du .dsc>",
+    "https://<URL du dépôt Git>",
+    "https://<URL d'un binaire, d'une archive, d'un .deb ou d'une AppImage>",
+    "https://github.com/<propriétaire>/<dépôt>/releases/latest",
+    "<fichier local>",
+    "repository",
+    "meta",
+]
 from = ["<suite Debian>", "git"]
 branch = ["<nom de branche Git>"]
 tag = ["<tag Git>"]
 release = ["<commit Git de release>", "<numéro de release>", "latest"]
+
 # Pour les artefacts de release, ce filtre facultatif accepte * dans le nom.
 filename = ["<nom du fichier>", "<motif du nom du fichier, par exemple outil-*-linux-*.tar.gz>"]
+
 sha256 = ["<empreinte SHA-256 des sources>", "skip"]
+
 target = ["<suite Debian>", "all"]
 arch = ["amd64", "i386", "any", "all"]
+
 coinstallable = [true, false]
 coinstallable_files = { amd64 = ["<chemin exact à conserver pour amd64>"], i386 = ["<chemin exact à conserver pour i386>"] }
+
 type = ["dkms", "repository", "binary", "deb", "appimage", "meta"]
+
 # Sans buildsystem, une source Git installe uniquement les fichiers déclarés.
 # Les types particuliers utilisent leur propre mode d'empaquetage.
 buildsystem = ["auto", "cargo", "makefile", "cmake", "meson", "autoconf"]
+
 # Pour une archive binary, auto sélectionne l'unique dossier englobant s'il existe.
 sourcedir = [".", "auto", "<dossier relatif dans les sources>"]
+
 dkms_name = ["<nom du module ou groupe DKMS>"]
 dkms_config = ["<chemin relatif vers dkms.conf dans les sources Git>"]
 dkms_sources = ["<fichier relatif dans les sources Git>", "<dossier relatif dans les sources Git>", "."]
+
 files = ["<fichier dans les sources Git ou l'artefact extrait>:/<chemin du fichier dans le paquet>"]
 folders = ["<dossier dans les sources Git ou l'artefact extrait>:/<dossier de destination dans le paquet>"]
 local_files = ["<fichier relatif au .debscript>:/<chemin du fichier dans le paquet>"]
+
 debian_backports = [true, false]
 clean_build_on_disk = [true, false]
 nproc_limit = ["<nombre fixe de tâches>", "-<nombre de tâches à retirer de nproc>", ":<diviseur du résultat de nproc>"]
-makedepends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
-depends = ["<paquet Debian>", "<paquet><<version>", "<paquet><=<version>", "<paquet>=<version>", "<paquet>>=<version>", "<paquet>><version>", "<paquet> | <alternative>", "<paquet>:<architecture>"]
+
+makedepends = [
+    "<paquet Debian>",
+    "<paquet><<version>",
+    "<paquet><=<version>",
+    "<paquet>=<version>",
+    "<paquet>>=<version>",
+    "<paquet>><version>",
+    "<paquet> | <alternative>",
+    "<paquet>:<architecture>",
+]
+
+depends = [
+    "<paquet Debian>",
+    "<paquet><<version>",
+    "<paquet><=<version>",
+    "<paquet>=<version>",
+    "<paquet>>=<version>",
+    "<paquet>><version>",
+    "<paquet> | <alternative>",
+    "<paquet>:<architecture>",
+]
+
 # Une référence extramakedepends sans suffixe inclut automatiquement le groupe dev si disponible.
-extramakedepends = ["<chemin relatif vers une recette .debscript ou .pacscript>", "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à la construction>", "<chemin relatif vers une recette>:package=<nom du binaire>"]
-extradepends = ["<chemin relatif vers une recette .debscript ou .pacscript>", "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à l’exécution>", "<chemin relatif vers une recette>:package=<nom du binaire>"]
+extramakedepends = [
+    "<chemin relatif vers une recette .debscript ou .pacscript>",
+    "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à la construction>",
+    "<chemin relatif vers une recette>:package=<nom du binaire>",
+]
+extradepends = [
+    "<chemin relatif vers une recette .debscript ou .pacscript>",
+    "<chemin relatif vers une recette>:<groupe ou binaire nécessaire à l’exécution>",
+    "<chemin relatif vers une recette>:package=<nom du binaire>",
+]
+
 provides = ["<paquet virtuel>", "<paquet virtuel>=<version>"]
 conflicts = ["<paquet>", "<paquet><<version>"]
 breaks = ["<paquet>", "<paquet><<version>"]
@@ -53,6 +107,7 @@ replaces = ["<paquet>", "<paquet><<version>"]
 recommends = ["<paquet>", "<paquet>>=<version>", "<paquet> | <alternative>"]
 suggests = ["<paquet>", "<paquet>>=<version>", "<paquet> | <alternative>"]
 enhances = ["<paquet>"]
+
 patches = ["<chemin relatif vers un patch>"]
 backup = ["<chemin de fichier de configuration dans le paquet, sans slash initial>"]
 
