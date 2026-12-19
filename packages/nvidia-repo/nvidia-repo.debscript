@@ -18,7 +18,11 @@ suites = ["./"]
 architectures = ["amd64"]
 key = "cuda-archive-keyring.gpg"
 key_sha256 = "77f0992eb9dfa444422b86e9857599df03172b2b0f9cf58047bc49ff66034bbe"
-packages = ["nvidia-open: Driver with open kernel modules", "cuda-drivers: Driver with proprietary kernel modules", "cuda-toolkit: CUDA development toolkit"]
+packages = [
+    "nvidia-open: Driver with open kernel modules",
+    "cuda-drivers: Driver with proprietary kernel modules",
+    "cuda-toolkit: CUDA development toolkit"
+  ]
 
 [repository.variants.bookworm]
 uri = "https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/"
