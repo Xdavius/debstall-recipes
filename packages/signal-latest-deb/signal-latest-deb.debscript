@@ -1,0 +1,10 @@
+pkgname = "signal-latest-deb"
+packages = ["signal-desktop"]
+pkgver = "latest"
+pkgdesc = "Private desktop messenger"
+url = "https://signal.org/download/"
+license = ["AGPL-3.0-only"]
+type = "deb"
+arch = ["amd64"]
+source = "https://updates.signal.org/desktop/apt/dists/xenial/main/binary-${arch}/Packages"
+from = "apt"

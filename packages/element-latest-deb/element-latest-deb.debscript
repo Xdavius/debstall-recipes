@@ -1,0 +1,10 @@
+pkgname = "element-latest-deb"
+packages = ["element-desktop"]
+pkgver = "latest"
+pkgdesc = "Matrix desktop messaging client"
+url = "https://element.io/download"
+license = ["AGPL-3.0-or-later", "GPL-3.0-or-later"]
+type = "deb"
+arch = ["amd64", "arm64"]
+source = "https://packages.element.io/debian/dists/default/main/binary-${arch}/Packages"
+from = "apt"

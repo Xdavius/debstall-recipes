@@ -1,0 +1,13 @@
+pkgname = "vscodium-latest-deb"
+packages = ["codium", "codium-insiders"]
+pkgver = "latest"
+pkgdesc = "Free and open-source editor based on Visual Studio Code"
+url = "https://vscodium.com/"
+license = ["MIT"]
+type = "deb"
+arch = ["amd64", "arm64"]
+from = "apt"
+source = "https://repo.vscodium.dev/deb/dists/vscodium/main/binary-${arch}/Packages"
+
+[package.codium-insiders]
+pkgdesc = "VSCodium Insiders editor"

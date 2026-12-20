@@ -1,7 +1,8 @@
 # Nomenclature recommandée des recettes
-# -latest : compilation de la dernière release stable ; -git : suivi de HEAD ou d’une branche.
+# -latest : compilation de la dernière release stable ou du dernier tag versionné ; -git : suivi de HEAD ou d’une branche.
 # -bin, -deb, -appimage : artefact à version fixe.
-# -latest-bin, -latest-deb, -latest-appimage : dernier artefact de release stable.
+# -latest-bin, -latest-deb, -latest-appimage : dernier artefact de release stable ou du dernier tag versionné.
+# -latest-deb peut aussi suivre un paquet binaire depuis un index Packages HTTPS.
 # -dkms : module à version fixe ; -dkms-git : module suivant une branche ; -repo : dépôt APT.
 # Le suffixe appartient au nom de la recette ; packages conserve le nom Debian produit.
 # Exemple : pkgname = "mangohud-latest", packages = ["mangohud"].
@@ -26,8 +27,14 @@ repology = ["project: <nom du projet>"]
 
 # Avec type = "binary", "deb" ou "appimage", from = "git" et release = "latest",
 # sélectionner les artefacts de release GitHub (ou utiliser l'URL /releases/latest).
+# Avec tag = "latest", suivre le dernier tag versionné Git, y compris les pré-releases,
+# et sa release GitHub pour les artefacts.
+# Avec type = "deb" et from = "apt", source est une URL HTTPS d’index Packages.
+# Le moteur sélectionne la dernière version Debian ; ${arch} désigne l’architecture cible.
+# Pour plusieurs paquets APT, source peut être commune ou déclarée dans chaque [package.NOM].
 source = [
     "<nom du paquet source Debian>",
+    "https://<URL du dépôt>/dists/<suite>/<composant>/binary-${arch}/Packages",
     "<chemin vers un .dsc>",
     "https://<URL du .dsc>",
     "https://<URL du dépôt Git>",
@@ -37,17 +44,22 @@ source = [
     "repository",
     "meta",
 ]
-from = ["<suite Debian>", "git"]
+from = ["<suite Debian>", "git", "apt"]
 branch = ["<nom de branche Git>"]
-tag = ["<tag Git>"]
+tag = ["<tag Git>", "latest"]
 release = ["<commit Git de release>", "<numéro de release>", "latest"]
 
 # Pour les artefacts de release, ce filtre facultatif accepte * dans le nom.
 filename = ["<nom du fichier>", "<motif du nom du fichier, par exemple outil-*-linux-*.tar.gz>"]
 
 # Pour un artefact HTTPS, remote: récupère l’empreinte officielle lors de la construction.
-# Avec pkgver = "latest", repology fournit la version et ${pkgver} résout l’URL.
+# Pour un artefact HTTPS direct, pkgver = "latest" utilise Repology et ${pkgver} résout l’URL.
+# Avec from = "apt", le SHA256 provient de l’index Packages HTTPS. remote: accepte aussi ce format.
 # ${source} représente l’URL de l’artefact effectivement sélectionné.
+# skip autorise explicitement le téléchargement HTTPS sans empreinte publiée ;
+# le SHA256 calculé est enregistré et vérifié lors de la réutilisation du cache.
+# Pour type = "deb", pkgver = "latest" et sha256 = "skip", une URL mobile sans
+# ${pkgver} permet de lire directement la version du .deb, sans Repology.
 sha256 = ["<empreinte SHA-256 des sources>", "remote:<URL HTTPS du checksum>", "remote:${source}.sha256", "skip"]
 
 target = ["<suite Debian>", "all"]
@@ -160,6 +172,7 @@ postrm = "<chemin relatif vers le script postrm>"
 enable = false
 start = false
 
+# Configuration d’un dépôt APT (type = "repository"). Le fichier clé et son empreinte sont obligatoires.
 [repository]
 uri = ["https://<URL du dépôt APT>/"]
 targets = ["bookworm", "trixie", "<suite Debian cible>"]
@@ -179,9 +192,11 @@ key_sha256 = ["<empreinte SHA-256 de cette clé>"]
 [package."<nom du paquet>"]
 # Pour binary : source et SHA256 propres à ce paquet. Le SHA256 distant global peut servir de défaut.
 # Les correspondances de fichiers sont relatives à cette archive ; @NOM/chemin désigne une autre archive.
+# Pour deb avec from = "apt" : source est l’index Packages HTTPS propre au paquet.
+# Chaque paquet possède sa propre version ; le SHA256 est issu de son index.
 source = "https://<URL d’une archive binaire>"
 sha256 = ["<empreinte SHA-256>", "remote:${source}.sha256"]
-# Pour les sorties indépendantes de l’architecture dans une recette Git ou binary.
+# Pour les sorties indépendantes de l’architecture dans une recette Git, binary ou deb avec from = "apt".
 arch = ["all"]
 pkgdesc = ["<description propre au paquet>"]
 coinstallable = [true, false]

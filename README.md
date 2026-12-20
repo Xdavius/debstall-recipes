@@ -23,10 +23,11 @@ suivants sont recommandés.
 
 | Suffixe | Signification |
 | --- | --- |
-| `-latest` | Compilation de la dernière release stable Git |
+| `-latest` | Compilation de la dernière release stable Git ou du dernier tag versionné |
 | `-git` | Suivi de HEAD ou d’une branche Git |
 | `-bin`, `-deb`, `-appimage` | Artefact à version fixe |
-| `-latest-bin`, `-latest-deb`, `-latest-appimage` | Dernier artefact de release stable |
+| `-latest-bin`, `-latest-deb`, `-latest-appimage` | Dernier artefact de release stable ou du dernier tag versionné |
+| `-latest-deb` avec `from = "apt"` | Dernier paquet binaire issu d’un index Packages HTTPS |
 | `-dkms`, `-dkms-git` | Module à version fixe ou suivi d’une branche Git |
 | `-repo` | Configuration d’un dépôt APT |
 
@@ -46,7 +47,18 @@ Rust disposera de son propre catalogue.
 
 ## Veille et mises à jour Repology
 
-Les Debscripts suivis avec `pkgver = "latest"` résolvent leur version lors de
+Les Debscripts avec des URL d’artefacts directes et `pkgver = "latest"` résolvent leur version lors de
 la construction à partir de `repology = ["project: nom-repology"]`. Les
-recettes Git avec `release = "latest"` suivent les releases stables. Les
-recettes à version fixe doivent être mises à jour explicitement.
+recettes Git avec `release = "latest"` suivent les releases stables.
+`tag = "latest"` suit le dernier tag versionné dans l'ordre de version Git,
+y compris les pré-releases, et sa release GitHub pour les artefacts.
+`from = "apt"` avec `type = "deb"` lit directement un index Packages HTTPS
+pour résoudre la dernière version et vérifier le SHA256 du paquet binaire.
+Une recette peut regrouper plusieurs paquets indépendants avec un index commun
+ou une source propre à chaque `[package.NOM]` (Brave Stable, Beta, Nightly
+et leur dépendance commune `brave-keyring`).
+Le moteur résout et reconditionne chaque paquet avec sa propre version.
+Une URL HTTPS mobile pour un `.deb` avec `pkgver = "latest"` et
+`sha256 = "skip"` suit la version lue du paquet. Le SHA256 calculé vérifie
+l’intégrité du cache ; l’authenticité du téléchargement repose sur HTTPS.
+Les recettes à version fixe doivent être mises à jour explicitement.

@@ -1,0 +1,14 @@
+pkgname = "steam-latest-deb"
+packages = ["steam-launcher"]
+pkgver = "latest"
+pkgdesc = "Official Steam launcher and updater"
+url = "https://store.steampowered.com/about/"
+license = ["custom:Steam Subscriber Agreement"]
+type = "deb"
+arch = ["amd64"]
+source = "https://repo.steampowered.com/steam/dists/stable/steam/binary-${arch}/Packages"
+from = "apt"
+
+# The launcher owns its APT sources and keyring. It updates via APT, while
+# Steam updates its client in the user's home directory. On first launch,
+# steamdeps enables i386 if needed and installs missing dependencies.

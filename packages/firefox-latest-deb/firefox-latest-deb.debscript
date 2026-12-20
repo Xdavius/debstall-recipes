@@ -1,0 +1,10 @@
+pkgname = "firefox-latest-deb"
+packages = ["firefox", "firefox-esr", "firefox-beta", "firefox-devedition", "firefox-nightly"]
+pkgver = "latest"
+pkgdesc = "Mozilla Firefox web browser"
+url = "https://www.mozilla.org/firefox/"
+license = ["MPL-2.0"]
+type = "deb"
+arch = ["amd64", "arm64"]
+from = "apt"
+source = "https://packages.mozilla.org/apt/dists/mozilla/main/binary-${arch}/Packages"

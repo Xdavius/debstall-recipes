@@ -1,0 +1,25 @@
+pkgname = "brave-latest-deb"
+packages = ["brave-browser", "brave-browser-beta", "brave-browser-nightly", "brave-keyring"]
+pkgver = "latest"
+pkgdesc = "Privacy-focused web browser"
+url = "https://brave.com/linux/"
+license = ["MPL-2.0"]
+type = "deb"
+arch = ["amd64", "arm64"]
+from = "apt"
+
+[package.brave-browser]
+source = "https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-${arch}/Packages"
+
+[package.brave-browser-beta]
+pkgdesc = "Privacy-focused web browser (Beta channel)"
+source = "https://brave-browser-apt-beta.s3.brave.com/dists/stable/main/binary-${arch}/Packages"
+
+[package.brave-browser-nightly]
+pkgdesc = "Privacy-focused web browser (Nightly channel)"
+source = "https://brave-browser-apt-nightly.s3.brave.com/dists/stable/main/binary-${arch}/Packages"
+
+[package.brave-keyring]
+arch = ["all"]
+pkgdesc = "Official Brave Browser keyring"
+source = "https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-${arch}/Packages"

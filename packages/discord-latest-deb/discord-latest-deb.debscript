@@ -1,0 +1,12 @@
+pkgname = "discord-latest-deb"
+packages = ["discord"]
+pkgver = "latest"
+pkgdesc = "Official Discord desktop client bootstrapper"
+url = "https://discord.com/"
+license = ["custom:Discord Terms of Service"]
+type = "deb"
+arch = ["amd64"]
+source = "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=linux&arch=x64&format=deb"
+# Discord provides a rolling installer URL without a published SHA256 for the .deb.
+# Trust the HTTPS download and retain the computed checksum in the cache.
+sha256 = "skip"

@@ -1,0 +1,11 @@
+pkgname = "freetube-latest-deb"
+packages = ["freetube"]
+pkgdesc = "Privacy-focused desktop YouTube client"
+url = "https://freetubeapp.io/"
+license = ["AGPL-3.0-or-later"]
+repology = ["project: freetube"]
+type = "deb"
+arch = ["amd64", "arm64"]
+source = "https://github.com/FreeTubeApp/FreeTube.git"
+from = "git"
+tag = "latest"
