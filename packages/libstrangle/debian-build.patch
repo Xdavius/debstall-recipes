@@ -1,0 +1,59 @@
+diff --git a/check-dlsym.c b/check-dlsym.c
+new file mode 100644
+index 0000000..4b877e7
+--- /dev/null
++++ b/check-dlsym.c
+@@ -0,0 +1,6 @@
++#include <dlfcn.h>
++#include <unistd.h>
++int main(void) {
++    pid_t (*lookup_getpid)(void) = dlsym(RTLD_DEFAULT, "getpid");
++    return !lookup_getpid || lookup_getpid() != getpid();
++}
+diff --git a/makefile b/makefile
+index ecf5dc3..7a823aa 100644
+--- a/makefile
++++ b/makefile
+@@ -7,7 +7,7 @@ LDLIBS=-ldl -lrt
+ prefix=/usr/local
+ exec_prefix=$(prefix)
+ bindir=$(exec_prefix)/bin
+-libdir=$(exec_prefix)/lib
++libdir=$(exec_prefix)/lib/$(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
+ datarootdir=$(prefix)/share
+ LIB32_PATH=$(libdir)/libstrangle/lib32
+ LIB64_PATH=$(libdir)/libstrangle/lib64
+@@ -26,9 +26,9 @@ VK_SOURCES=\
+ 	$(wildcard $(SOURCEDIR)/vulkan/*.c) \
+ 	$(wildcard $(SOURCEDIR)/vulkan/*.cpp)
+ 
+-.PHONY: all 32-bit 64-bit native ld clean uninstall install install-32 install-64 install-ld install-common install-native
++.PHONY: test all 32-bit 64-bit native ld clean uninstall install install-32 install-64 install-ld install-common install-native
+ 
+-all: 32-bit 64-bit ld
++all: native
+ 
+ 32-bit: \
+ 	$(BUILDDIR)/libstrangle32.so \
+@@ -105,14 +105,15 @@ install-native: native
+ 	install -m 0755 -D -T $(BUILDDIR)/libstrangle_native_nodlsym.so $(DESTDIR)$(libdir)/libstrangle_nodlsym.so
+ 	install -m 0755 -D -T $(BUILDDIR)/libstrangle_vk_native.so $(DESTDIR)$(libdir)/libstrangle_vk.so
+ 
+-install: \
+-	all \
+-	install-common \
+-	install-32 \
+-	install-64 \
+-	install-ld
++install: install-common install-native
++
++test: native
++	$(CC) -o $(BUILDDIR)/check-dlsym check-dlsym.c -ldl
++	LD_PRELOAD="$(CURDIR)/$(BUILDDIR)/libstrangle_native.so" $(BUILDDIR)/check-dlsym
++	LD_PRELOAD="$(CURDIR)/$(BUILDDIR)/libstrangle_native_nodlsym.so" $(BUILDDIR)/check-dlsym
+ 
+ clean:
++	rm -f $(BUILDDIR)/check-dlsym
+ 	rm -f $(BUILDDIR)/libstrangle64.so
+ 	rm -f $(BUILDDIR)/libstrangle32.so
+ 	rm -f $(BUILDDIR)/libstrangle_native.so

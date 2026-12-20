@@ -1,3 +1,11 @@
+# Nomenclature recommandée des recettes
+# -latest : compilation de la dernière release stable ; -git : suivi de HEAD ou d’une branche.
+# -bin, -deb, -appimage : artefact à version fixe.
+# -latest-bin, -latest-deb, -latest-appimage : dernier artefact de release stable.
+# -dkms : module à version fixe ; -dkms-git : module suivant une branche ; -repo : dépôt APT.
+# Le suffixe appartient au nom de la recette ; packages conserve le nom Debian produit.
+# Exemple : pkgname = "mangohud-latest", packages = ["mangohud"].
+
 pkgname = "<nom de la recette ou du paquet source>"
 packages = ["<nom du paquet binaire principal>", "<autre paquet principal>"]
 
@@ -6,7 +14,7 @@ packages = ["<nom du paquet binaire principal>", "<autre paquet principal>"]
 # Alternative : package.optional = ["<paquet binaire facultatif>"]
 package.optional."<groupe>" = ["<paquet binaire facultatif>", "<autre paquet facultatif>"]
 
-pkgver = ["<version amont>"]
+pkgver = ["<version amont>", "latest"]
 epoch = [0, 1, "<entier positif ou nul>"]
 pkgrel = ["<révision de la recette>"]
 
@@ -37,7 +45,10 @@ release = ["<commit Git de release>", "<numéro de release>", "latest"]
 # Pour les artefacts de release, ce filtre facultatif accepte * dans le nom.
 filename = ["<nom du fichier>", "<motif du nom du fichier, par exemple outil-*-linux-*.tar.gz>"]
 
-sha256 = ["<empreinte SHA-256 des sources>", "skip"]
+# Pour un artefact HTTPS, remote: récupère l’empreinte officielle lors de la construction.
+# Avec pkgver = "latest", repology fournit la version et ${pkgver} résout l’URL.
+# ${source} représente l’URL de l’artefact effectivement sélectionné.
+sha256 = ["<empreinte SHA-256 des sources>", "remote:<URL HTTPS du checksum>", "remote:${source}.sha256", "skip"]
 
 target = ["<suite Debian>", "all"]
 arch = ["amd64", "i386", "any", "all"]
@@ -77,6 +88,10 @@ makedepends = [
     "<paquet>:<architecture>",
 ]
 
+# Facultatif : chemins de recherche supplémentaires si dh_shlibdeps ne trouve pas les bibliothèques.
+# Les répertoires sont relatifs au dossier de construction généré.
+dh_libdir = ["debian/<paquet binaire>/usr/lib/<dossier de bibliothèques privées>"]
+
 depends = [
     "<paquet Debian>",
     "<paquet><<version>",
@@ -111,11 +126,22 @@ enhances = ["<paquet>"]
 patches = ["<chemin relatif vers un patch>"]
 backup = ["<chemin de fichier de configuration dans le paquet, sans slash initial>"]
 
-# Pour binary, deb ou appimage, possibilité de remplacer source et sha256
-# pour une architecture précise. L'artefact HTTPS est toujours vérifié.
-[source_variants."<architecture Debian>"]
-source = "https://<URL de l'artefact pour cette architecture>"
-sha256 = "<empreinte SHA-256 du fichier>"
+# Pour binary, deb ou appimage, alternative aux champs source, sha256 et sourcedir simples.
+# Déclarer toutes les architectures de arch, ou une valeur commune .all.
+# source.amd64 = "https://<URL de l’artefact amd64>"
+# source.i386 = "https://<URL de l’artefact i386>"
+# sha256.amd64 = "<empreinte SHA-256 amd64>"
+# sha256.i386 = "<empreinte SHA-256 i386>"
+# sourcedir.all = "auto"
+# sourcedir.i386 = "<dossier relatif dans l’archive i386>"
+
+# Alternative à source, sha256 et sourcedir pour type = "binary".
+# Chaque nom préfixe les chemins files et folders, par exemple composant/bin/outil.
+[sources."<nom de l’archive>"]
+source = "https://<URL d’une archive binaire>"
+sha256 = "<empreinte SHA-256 de l’archive>"
+sourcedir = ["auto", ".", "<dossier relatif dans l’archive>"]
+# Les mêmes champs .amd64, .i386 et .all sont utilisables ici.
 
 [overrides]
 prepare = ["<commande de préparation avant la configuration>"]
@@ -151,6 +177,12 @@ key = ["<chemin relatif vers la clé propre à cette cible>"]
 key_sha256 = ["<empreinte SHA-256 de cette clé>"]
 
 [package."<nom du paquet>"]
+# Pour binary : source et SHA256 propres à ce paquet. Le SHA256 distant global peut servir de défaut.
+# Les correspondances de fichiers sont relatives à cette archive ; @NOM/chemin désigne une autre archive.
+source = "https://<URL d’une archive binaire>"
+sha256 = ["<empreinte SHA-256>", "remote:${source}.sha256"]
+# Pour les sorties indépendantes de l’architecture dans une recette Git ou binary.
+arch = ["all"]
 pkgdesc = ["<description propre au paquet>"]
 coinstallable = [true, false]
 coinstallable_files = { amd64 = ["<chemin exact propre à ce paquet pour amd64>"], i386 = ["<chemin exact propre à ce paquet pour i386>"] }
@@ -161,6 +193,13 @@ install_files = ["usr/bin/<exécutable installé>", "usr/share/<dossier install�
 files = ["<fichier dans les sources Git>:/<chemin du fichier dans ce paquet>"]
 folders = ["<dossier dans les sources Git>:/<dossier de destination dans ce paquet>"]
 local_files = ["<fichier relatif au .debscript>:/<chemin du fichier dans ce paquet>"]
+
+# En remplacement des champs simples du paquet, utiliser par exemple :
+# source.amd64 = "https://<URL de l’archive amd64>"
+# source.i386 = "https://<URL de l’archive i386>"
+# sha256 = "remote:${source}.sha256"
+# sourcedir.all = "auto"
+# sourcedir.i386 = "<dossier relatif dans l’archive i386>"
 
 [package."<nom du paquet>".scripts]
 preinst = "<chemin relatif vers le script preinst propre au paquet>"

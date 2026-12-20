@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+if { [ "$1" = configure ] || [ "$1" = remove ]; } &&
+    [ -z "${DPKG_ROOT:-}" ] &&
+    command -v udevadm >/dev/null 2>&1 && [ -S /run/udev/control ]; then
+    if udevadm control --reload; then
+        udevadm trigger --subsystem-match=usb --attr-match=bDeviceClass=ff \
+            --attr-match=bDeviceSubClass=47 --attr-match=bDeviceProtocol=d0 || true
+        for product in 0b1d 0b45 0b46 0b4c 0b4e; do
+            udevadm trigger --subsystem-match=usb --attr-match=idVendor=045e \
+                --attr-match=idProduct="$product" || true
+        done
+    fi
+fi
+
+#DEBHELPER#

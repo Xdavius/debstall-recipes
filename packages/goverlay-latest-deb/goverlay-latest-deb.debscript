@@ -1,0 +1,14 @@
+pkgname = "goverlay-latest-deb"
+packages = ["goverlay"]
+pkgdesc = "Graphical UI to help manage Linux overlays"
+url = "https://github.com/benjamimgois/goverlay"
+license = ["GPL-3.0-or-later"]
+maintainer = ["xdavius <xdavius@github.com>"]
+repology = ["project: goverlay"]
+type = "deb"
+arch = ["amd64", "arm64"]
+source = "https://github.com/benjamimgois/goverlay.git"
+from = "git"
+release = "latest"
+depends = ["fontconfig", "curl", "ca-certificates", "git"]
+suggests = ["mesa-utils", "vulkan-tools", "libnotify-bin"]

@@ -1,0 +1,47 @@
+### Auto-generated for pacstall-programs
+### DO NOT EDIT. Use scripts/srcinfo.sh to build.
+---
+pkgbase = libstrangle
+	gives = libstrangle
+	pkgver = 0.1.1
+	pkgrel = 3
+	pkgdesc = Simple FPS Limiter
+	autodepends = true
+	custom_fields = Multi-Arch: same
+	arch = amd64
+	arch = i386
+	makedepends = libx11-dev
+	makedepends = libgl-dev
+	compatible = debian:trixie
+	license = GPL-3.0-or-later
+	repology = project: libstrangle
+	source = https://gitlab.com/torkel104/libstrangle/-/archive/0.1.1/libstrangle-0.1.1.tar.gz
+	source = fix-compilation-gcc13.patch
+	source = bump-vulkan-version.patch
+	source = glibc-dlsym.patch
+	source = check-dlsym.c
+	sha256sums = 8413f260ce1ab15cd38752f67650dee2f822f858d384d6c0784a9428c23cd105
+	sha256sums = 722370d1076c6fe6c83056e9a2020ea6b4367a80af14d2ecdd6b5e6281a8da1d
+	sha256sums = 2ad79c3ff0f6e2b7e34393082fe9118dc2be23e28def3257c123ddbe4c4295e2
+	sha256sums = 4be4031695afcc217570b7723d2e9ae3439a03a00023f1adfb90c1a74694fdc9
+	sha256sums = 9e829ee7349b5a2cea08458ad18741da214cbee2929428b745f398f4c283a148
+
+pkgname = libstrangle
+---
+pkgbase = modprobed-db
+	gives = modprobed-db
+	pkgver = 2.46
+	pkgrel = 2
+	pkgdesc = Keeps track of EVERY kernel module ever used - useful for make localmodconfig
+	url = https://wiki.archlinux.org/index.php/Modprobed-db
+	arch = all
+	depends = kmod
+	optdepends = sudo: needed for recall function
+	breaks = modprobed-db-git
+	replaces = modprobed-db-git
+	license = MIT
+	repology = project: modprobed-db
+	source = https://github.com/graysky2/modprobed-db/archive/v2.46.tar.gz
+	sha256sums = 34a0cd3fa67efea8a2ba657d90ce2f5e3ef480babb7f3bcae6c13bac1eb4eeab
+
+pkgname = modprobed-db

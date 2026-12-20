@@ -1,5 +1,5 @@
---- ./libstrangle-0.1.1/src/vulkan/libstrangle_vk.json	2020-03-23 17:15:45.000000000 +0100
-+++ ./libstrangle-0.1.1/src/vulkan/libstrangle_vk.json.2	2023-08-19 18:00:57.395671862 +0200
+--- a/src/vulkan/libstrangle_vk.json	2020-03-23 17:15:45.000000000 +0100
++++ b/src/vulkan/libstrangle_vk.json.2	2023-08-19 18:00:57.395671862 +0200
 @@ -3,7 +3,7 @@
      "layer" : {
        "name": "VK_LAYER_TORKEL104_libstrangle",

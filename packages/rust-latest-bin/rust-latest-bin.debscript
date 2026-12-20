@@ -1,0 +1,77 @@
+pkgname = "rust-latest-bin"
+packages = ["rustc", "cargo", "rustfmt", "rust-clippy", "rust-src", "libstd-rust-dev"]
+pkgver = "latest"
+pkgrel = "2"
+pkgdesc = "Native Rust toolchain from verified upstream binary components"
+url = "https://www.rust-lang.org/"
+license = ["MIT", "Apache-2.0"]
+maintainer = ["xdavius <xdavius@github.com>", "aKqir24 <aKqir24@github.com>"]
+repology = ["project: rust"]
+type = "binary"
+target = "trixie"
+arch = ["amd64", "i386"]
+sha256 = "remote:${source}.sha256"
+makedepends = ["zlib1g-dev"]
+dh_libdir = ["debian/rustc/usr/lib"]
+
+[package.rustc]
+pkgdesc = "Rust compiler, Rustdoc and private compiler/LLVM libraries"
+source.amd64 = "https://static.rust-lang.org/dist/rustc-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
+source.i386 = "https://static.rust-lang.org/dist/rustc-${pkgver}-i686-unknown-linux-gnu.tar.xz"
+depends = ["libstd-rust-dev=${version}", "gcc", "libc6-dev"]
+folders = [
+    "rustc/bin:/usr/bin",
+    "rustc/etc:/usr/etc",
+    "rustc/lib:/usr/lib",
+    "rustc/libexec:/usr/libexec",
+    "rustc/share:/usr/share",
+]
+files = [
+    "LICENSE-MIT:/usr/share/doc/rustc/LICENSE-MIT",
+    "LICENSE-APACHE:/usr/share/doc/rustc/LICENSE-APACHE",
+]
+
+[package.cargo]
+pkgdesc = "Rust package manager"
+source.amd64 = "https://static.rust-lang.org/dist/cargo-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
+source.i386 = "https://static.rust-lang.org/dist/cargo-${pkgver}-i686-unknown-linux-gnu.tar.xz"
+depends = ["rustc=${version}"]
+folders = ["cargo/bin:/usr/bin", "cargo/share:/usr/share"]
+files = ["cargo/etc/bash_completion.d/cargo:/usr/share/bash-completion/completions/cargo"]
+
+[package.rustfmt]
+pkgdesc = "Rust source code formatter"
+source.amd64 = "https://static.rust-lang.org/dist/rustfmt-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
+source.i386 = "https://static.rust-lang.org/dist/rustfmt-${pkgver}-i686-unknown-linux-gnu.tar.xz"
+depends = ["rustc=${version}", "cargo=${version}"]
+folders = ["rustfmt-preview/bin:/usr/bin", "rustfmt-preview/share:/usr/share"]
+
+[package.rust-clippy]
+pkgdesc = "Rust lints"
+source.amd64 = "https://static.rust-lang.org/dist/clippy-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
+source.i386 = "https://static.rust-lang.org/dist/clippy-${pkgver}-i686-unknown-linux-gnu.tar.xz"
+depends = ["rustc=${version}", "cargo=${version}"]
+folders = ["clippy-preview/bin:/usr/bin", "clippy-preview/share/doc/clippy:/usr/share/doc/rust-clippy"]
+
+[package.rust-src]
+pkgdesc = "Rust standard library sources"
+source = "https://static.rust-lang.org/dist/rust-src-${pkgver}.tar.xz"
+arch = ["all"]
+folders = ["rust-src/lib:/usr/lib"]
+files = [
+    "LICENSE-MIT:/usr/share/doc/rust-src/LICENSE-MIT",
+    "LICENSE-APACHE:/usr/share/doc/rust-src/LICENSE-APACHE",
+]
+
+[package.libstd-rust-dev]
+pkgdesc = "Rust standard library for the native architecture"
+source.amd64 = "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"
+sourcedir.amd64 = "rust-std-${pkgver}-x86_64-unknown-linux-gnu/rust-std-x86_64-unknown-linux-gnu"
+source.i386 = "https://static.rust-lang.org/dist/rust-std-${pkgver}-i686-unknown-linux-gnu.tar.xz"
+sourcedir.i386 = "rust-std-${pkgver}-i686-unknown-linux-gnu/rust-std-i686-unknown-linux-gnu"
+coinstallable = true
+folders = ["lib:/usr/lib"]
+files = [
+    "@rustc/LICENSE-MIT:/usr/share/doc/libstd-rust-dev/LICENSE-MIT",
+    "@rustc/LICENSE-APACHE:/usr/share/doc/libstd-rust-dev/LICENSE-APACHE",
+]
